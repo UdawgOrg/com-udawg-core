@@ -1,5 +1,5 @@
 {
-  "name": "@itsaorg/ts-blueprint",
+  "name": "@udawgorg/core",
   "entryPoints": ["../src/index.ts"],
   "out": "../docs"
 }
