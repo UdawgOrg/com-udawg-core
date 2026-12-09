@@ -14,7 +14,6 @@
  *   --source=<dir>             the bot's data folder (required)
  *   --out=<dir>                backups and reports (default .data/migrate)
  *   --utc-offset=<±HH:MM>      the bot host's zone for zone-less dates (default +00:00)
- *   --allow-balance-mismatch   let verify pass while it lists balance mismatches
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
@@ -35,6 +34,12 @@ function option(name: string): string | undefined {
   return args.find((arg) => arg.startsWith(prefix))?.slice(prefix.length);
 }
 
+const unknown = args.filter((arg) => !/^--(source|out|utc-offset)=/.test(arg));
+if (unknown.length > 0) {
+  console.error(`❌ unknown option ${unknown.join(" ")}: use --source, --out, --utc-offset`);
+  process.exit(1);
+}
+
 const source = option("source");
 if (source === undefined || source === "") {
   console.error("❌ --source=<dir> is required");
@@ -45,7 +50,6 @@ const options: MigrateOptions = {
   source,
   out: option("out") ?? ".data/migrate",
   offsetMinutes: parseUtcOffset(option("utc-offset") ?? "+00:00"),
-  allowBalanceMismatch: args.includes("--allow-balance-mismatch"),
   mongoUrl: process.env.MONGO_URL ?? "",
   log: (line) => {
     console.log(`ℹ️  ${line}`);

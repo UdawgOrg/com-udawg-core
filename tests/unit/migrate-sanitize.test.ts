@@ -14,7 +14,7 @@
  * ============================================================== */
 
 import { describe, expect, it } from "vitest";
-import { findBalanceMismatches, recomputeBalances } from "../../src/migrate/balances.js";
+import { findStatementGaps, recomputeBalances } from "../../src/migrate/balances.js";
 import { LegacyNumber } from "../../src/migrate/legacy-number.js";
 import {
   legacyBaseUnits,
@@ -218,7 +218,7 @@ describe("balances", () => {
   });
 
   it("lists users whose stored balance differs, largest gap first", () => {
-    const rows = findBalanceMismatches({
+    const rows = findStatementGaps({
       users: [
         { _id: "1", botWalletBalanceTRX: "10" },
         { _id: "2", botWalletBalanceTRX: "1" },

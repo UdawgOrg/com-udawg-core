@@ -1,13 +1,14 @@
 /** ==============================================================
  * ⚖️ Legacy bot-wallet balances
  * ---------------------------------------------------------------
- * Recomputes each user's TRX bot-wallet balance from the statement
- * the way the bot moved it, and lists every user whose stored
- * `botWalletBalanceTRX` differs. The stored value stays the
- * imported balance (D20); this only reports.
+ * Replays the statement (deposits, withdrawals, transfers and the
+ * lines the bot logged) and lists every user whose stored
+ * `botWalletBalanceTRX` differs. The stored value is the live
+ * balance and always wins: lottery and weekly tournament rewards
+ * move it without a statement line. This only reports.
  *
  * HOW TO RUN:
- *   const mismatches = findBalanceMismatches(sanitized.collections);
+ *   const gaps = findStatementGaps(sanitized.collections);
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
@@ -70,12 +71,12 @@ export function recomputeBalances(
 }
 
 /**
- * Lists every user whose stored balance differs from the recomputed one.
+ * Lists every user whose stored balance differs from what the statement explains.
  *
  * @param collections - The sanitized collections.
- * @returns One row per mismatch, amounts as TRX decimal strings, largest difference first.
+ * @returns One row per gap, amounts as TRX decimal strings, largest difference first.
  */
-export function findBalanceMismatches(
+export function findStatementGaps(
   collections: SanitizedLegacy["collections"],
 ): { telegramUserId: string; stored: string; computed: string; difference: string }[] {
   const computed = recomputeBalances(collections.statement);

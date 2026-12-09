@@ -19,10 +19,14 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { findBalanceMismatches } from "./balances.js";
+import { findStatementGaps } from "./balances.js";
 import { executeLoad, verifyLoad } from "./load.js";
 import { connectMongoTarget } from "./mongo-target.js";
 import { LEGACY_FILES, sanitizeLegacy } from "./sanitize.js";
+
+/** Why a statement gap is not an error: the stored balance is the live one. */
+const GAPS_NOTE =
+  "botWalletBalanceTRX is the live balance and wins; the statement records deposits and withdrawals, not lottery or weekly tournament rewards";
 
 /** Options shared by the four modes. */
 export interface MigrateOptions {
@@ -32,8 +36,6 @@ export interface MigrateOptions {
   readonly out: string;
   /** The bot host's UTC offset in minutes, for the zone-less date formats. */
   readonly offsetMinutes: number;
-  /** Let verify pass while it still lists balance mismatches. */
-  readonly allowBalanceMismatch: boolean;
   /** The MongoDB URL for execute and verify. */
   readonly mongoUrl: string;
   /** Where progress lines go. */
@@ -110,12 +112,10 @@ export async function dryRun(
   const sanitized = sanitizeLegacy(await readLegacyFiles(options.source), options.offsetMinutes);
   const dir = path.join(options.out, `dry-run-${stamp(new Date())}`);
   await mkdir(dir, { recursive: true });
-  const mismatches = findBalanceMismatches(sanitized.collections);
+  const gaps = findStatementGaps(sanitized.collections);
   await writeFile(path.join(dir, "sanitized.json"), `${JSON.stringify(sanitized, null, 2)}\n`);
-  await writeFile(
-    path.join(dir, "rejects.json"),
-    `${JSON.stringify({ issues: sanitized.issues, balanceMismatches: mismatches }, null, 2)}\n`,
-  );
+  const report = { issues: sanitized.issues, statementGapsNote: GAPS_NOTE, statementGaps: gaps };
+  await writeFile(path.join(dir, "rejects.json"), `${JSON.stringify(report, null, 2)}\n`);
   const counts: Record<string, number> = Object.fromEntries(
     Object.entries(sanitized.collections).map(([name, docs]) => [`legacy.${name}`, docs.length]),
   );
@@ -127,7 +127,7 @@ export async function dryRun(
     options.log(`${name}: ${String(count)}`);
   }
   options.log(
-    `${String(rejects)} rejects, ${String(warnings)} warnings, ${String(mismatches.length)} balance mismatches`,
+    `${String(rejects)} rejects, ${String(warnings)} warnings, ${String(gaps.length)} statement gaps (information only)`,
   );
   options.log(`report written to ${dir}`);
   return { dir, counts, rejects, warnings };
@@ -162,18 +162,18 @@ export async function execute(
 }
 
 /**
- * Counts what was loaded and lists every stored balance that the statement does not explain.
+ * Counts what was loaded. Passes or fails on the counts only; statement gaps are information.
  *
- * @param options - Source, UTC offset, MongoDB URL, mismatch policy and logger.
- * @returns Whether verify passed, the count rows, and the balance mismatches.
+ * @param options - Source, UTC offset, MongoDB URL and logger.
+ * @returns Whether verify passed, the count rows, and the statement gaps.
  */
 export async function verify(options: MigrateOptions): Promise<{
   ok: boolean;
   counts: Awaited<ReturnType<typeof verifyLoad>>;
-  mismatches: ReturnType<typeof findBalanceMismatches>;
+  gaps: ReturnType<typeof findStatementGaps>;
 }> {
   const sanitized = sanitizeLegacy(await readLegacyFiles(options.source), options.offsetMinutes);
-  const mismatches = findBalanceMismatches(sanitized.collections);
+  const gaps = findStatementGaps(sanitized.collections);
   const { target, close } = await connectMongoTarget(options.mongoUrl);
   try {
     const counts = await verifyLoad(target, sanitized);
@@ -183,17 +183,10 @@ export async function verify(options: MigrateOptions): Promise<{
         `${mark} ${row.collection}: expected ${String(row.expected)}, found ${String(row.actual)}`,
       );
     }
-    for (const row of mismatches) {
-      options.log(
-        `balance ${row.telegramUserId}: stored ${row.stored} TRX, statement ${row.computed} TRX, difference ${row.difference}`,
-      );
-    }
-    const countsOk = counts.every((row) => row.expected === row.actual);
-    const ok = countsOk && (mismatches.length === 0 || options.allowBalanceMismatch);
-    options.log(
-      ok ? "verify passed" : `verify failed (${String(mismatches.length)} balance mismatches)`,
-    );
-    return { ok, counts, mismatches };
+    options.log(`${String(gaps.length)} statement gaps (information only): ${GAPS_NOTE}`);
+    const ok = counts.every((row) => row.expected === row.actual);
+    options.log(ok ? "verify passed" : "verify failed: a count does not match");
+    return { ok, counts, gaps };
   } finally {
     await close();
   }
