@@ -1,7 +1,7 @@
 {
-  "name": "@itsaorg/ts-blueprint",
-  "description": "TypeScript library blueprint / GitHub template for Itsa repos",
-  "version": "1.0.2",
+  "name": "@udawgorg/core",
+  "description": "UpDawg shared library: TRON address checks, BigInt TRX (sun) and UDAWG base-unit maths, UDAWG v1 quote helpers, and the legacy bot JSON to MongoDB migrator.",
+  "version": "0.1.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -11,11 +11,13 @@
     "url": "https://github.com/sponsors/astitvsingh"
   },
   "keywords": [
-    "typescript",
-    "library",
-    "blueprint",
-    "github",
-    "template"
+    "udawg",
+    "tron",
+    "trx",
+    "bigint",
+    "proof-of-reserve",
+    "mongodb",
+    "migration"
   ],
   "license": "Apache-2.0",
   "type": "module",
@@ -24,13 +26,14 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/itsaorg/ts-blueprint.git"
+    "url": "git+https://github.com/UdawgOrg/com-udawg-core.git"
   },
-  "bugs": "https://github.com/itsaorg/ts-blueprint/issues",
-  "homepage": "https://itsaorg.github.io/ts-blueprint/",
+  "bugs": "https://github.com/UdawgOrg/com-udawg-core/issues",
+  "homepage": "https://github.com/UdawgOrg/com-udawg-core#readme",
   "engines": {
-    "node": "26"
+    "node": ">=26.0.0 <27.0.0"
   },
+  "packageManager": "npm@11.6.2",
   "files": [
     "dist/",
     "package.json",
@@ -63,6 +66,10 @@
     "eslint:lint": "node .devenv/deps/eslint/lint.mjs",
     "eslint:fix": "node .devenv/deps/eslint/fix.mjs",
     "layout:check": "node .devenv/deps/layout/check.mjs",
+    "migrate:backup": "node .devenv/deps/tsx/migrate.mjs backup",
+    "migrate:dry-run": "node .devenv/deps/tsx/migrate.mjs dry-run",
+    "migrate:execute": "node .devenv/deps/tsx/migrate.mjs execute",
+    "migrate:verify": "node .devenv/deps/tsx/migrate.mjs verify",
     "vitest": "node .devenv/deps/vitest/watch.mjs",
     "vitest:run": "node .devenv/deps/vitest/run.mjs",
     "vitest:coverage": "node .devenv/deps/vitest/coverage.mjs",
@@ -93,6 +100,8 @@
     "setup": "node .devenv/setup.mjs",
     "git:setup": "node .devenv/tools/git/setup.mjs",
     "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
+    "git:switch": "node .devenv/tools/git/switch.mjs",
+    "git:sync:base": "node .devenv/tools/git/sync-base.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
     "gf:setup": "node .devenv/tools/git-flow/setup.mjs",
@@ -112,7 +121,16 @@
     "gf:release:finish": "node .devenv/tools/git-flow/release/finish.mjs",
     "gf:support:start": "node .devenv/tools/git-flow/support/start.mjs",
     "gf:support:publish": "node .devenv/tools/git-flow/support/publish.mjs",
-    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs"
+    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs",
+    "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",
+    "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
+    "gh:issue:create": "node .devenv/tools/gh/issue/create.mjs",
+    "gh:issue:preview": "node .devenv/tools/gh/issue/preview.mjs",
+    "gh:pr:edit": "node .devenv/tools/gh/pr/edit.mjs",
+    "gh:pr:checks": "node .devenv/tools/gh/pr/checks.mjs",
+    "gh:comment:create": "node .devenv/tools/gh/comment/create.mjs",
+    "gh:run:watch": "node .devenv/tools/gh/run/watch.mjs",
+    "gh:milestone:ensure": "node .devenv/tools/gh/milestone/ensure.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
@@ -126,7 +144,10 @@
     "eslint-plugin-prettier": "^5.5.6",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.1",
+    "mongodb": "^7.10.0",
     "prettier": "^3.9.10",
+    "tronweb": "^6.5.2",
+    "tsx": "^4.23.15",
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.71.1",
@@ -138,5 +159,19 @@
   "lint-staged": {
     "*.{ts,js,mjs,cjs,json,md,yml,yaml}": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --write",
     "*.ts": "eslint --config configs/eslint.config.js --fix"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@scure/base": "^2.4.0"
+  },
+  "private": false,
+  "githubProject": {
+    "owner": "UdawgOrg",
+    "number": 1,
+    "statusField": "Status",
+    "statuses": {
+      "start": "🏗️ In Progress"
+    }
   }
 }

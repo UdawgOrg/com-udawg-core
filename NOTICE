@@ -1,5 +1,5 @@
-@itsaorg/ts-blueprint
-TypeScript library blueprint and GitHub template for Itsa repositories.
+@udawgorg/core
+UpDawg shared library: TRON address checks, BigInt TRX and UDAWG maths, UDAWG v1 quotes, and the legacy bot JSON to MongoDB migrator.
 
 Copyright © 2026 Astitv Singh
 

@@ -8,11 +8,12 @@
  * exact spec is absent from the registry. Resolves an apt dist-tag
  * from registry state (or `NPM_DIST_TAG`) so lower versions never
  * fail npm's implicit `latest` rule. Adds `--provenance` on
- * GitHub Actions. Safe to re-run: already-published versions skip.
+ * GitHub Actions unless `NPM_PROVENANCE=false` (private repos). Safe to re-run: already-published versions skip.
  *
  * HOW TO RUN:
  *   npm run npm:publish:worker
  *   NPM_DIST_TAG=line-v0 npm run npm:publish:worker
+ *   NPM_PROVENANCE=false npm run npm:publish:worker
  *   node .devenv/tools/npm/publish/worker.mjs
  *
  * ---------------------------------------------------------------
@@ -41,6 +42,7 @@ import {
   logSkip,
   packageSpecExistsOnRegistry,
   readPackageIdentity,
+  readPublishAccess,
   run,
 } from "../../../lib/tool-lib.mjs";
 import { listPublishedVersions } from "../listPublishedVersions.mjs";
@@ -66,10 +68,11 @@ function main() {
   const resolved = resolvePublishDistTag(version, published);
   logInfo(`Dist-tag: ${resolved.tag} (${resolved.reason})`);
 
-  const provenance = process.env.GITHUB_ACTIONS ? " --provenance" : "";
+  const provenance =
+    process.env.GITHUB_ACTIONS && process.env.NPM_PROVENANCE !== "false" ? " --provenance" : "";
   const tagFlag = ` --tag ${resolved.tag}`;
   logGo(`Publishing ${spec}${provenance ? " with provenance" : ""} as ${resolved.tag}…`);
-  run(`npm publish --access public${provenance}${tagFlag}`);
+  run(`npm publish --access ${readPublishAccess()}${provenance}${tagFlag}`);
   logOk(`Published ${spec} (dist-tag ${resolved.tag}).`);
   boxDone("npm:publish:worker");
   process.exitCode = 0;

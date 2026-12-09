@@ -1,150 +1,105 @@
-# @itsaorg/ts-blueprint
+# @udawgorg/core
 
-[![CI](https://github.com/itsaorg/ts-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/itsaorg/ts-blueprint/actions/workflows/ci.yml)
+[![CI](https://github.com/UdawgOrg/com-udawg-core/actions/workflows/ci.yml/badge.svg)](https://github.com/UdawgOrg/com-udawg-core/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-26-brightgreen.svg)](https://nodejs.org/)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://itsaorg.github.io/ts-blueprint/)
 
-GitHub template for Itsa TypeScript libraries. Clone from this repository, rename the package identity, then start product code under `src/`.
+The shared library of the UpDawg platform. It holds the TRON address checks, the `bigint` maths for TRX (`sun`) and UDAWG base units, the UDAWG v1 quote helpers, and the legacy bot JSON to MongoDB migrator. Service models stay in the service that owns the database, so nothing here connects to MongoDB at import time.
 
 ## 🗂️ Table Of Contents
 
-- [@itsaorg/ts-blueprint](#itsaorgts-blueprint)
+- [@udawgorg/core](#udawgorgcore)
   - [🗂️ Table Of Contents](#️-table-of-contents)
   - [📋 Requirements](#-requirements)
-  - [🏗️ Use this template](#️-use-this-template)
-  - [✏️ Rename checklist](#️-rename-checklist)
-  - [⚙️ Operator / GitHub settings](#️-operator--github-settings)
-  - [✅ Readiness](#-readiness)
-    - [P2 backlog (later)](#p2-backlog-later)
+  - [🧭 Where It Fits](#-where-it-fits)
+  - [💰 Money Rules](#-money-rules)
   - [🗺️ Layout](#️-layout)
-  - [⌨️ Key scripts](#️-key-scripts)
+  - [⌨️ Key Scripts](#️-key-scripts)
+  - [📦 Publishing](#-publishing)
   - [🔗 Links](#-links)
 
 ## 📋 Requirements
 
-- Node.js 26 (see `.nvmrc`; CI and `engines.node` are this major only)
-- npm (ships with Node)
-- Git
-- Git Flow AVH, if you start topic branches with `git flow` or the `.devenv/tools/git-flow/*` helpers
+- Node.js 26 (`.nvmrc`, `engines` `>=26.0.0 <27.0.0`)
+- npm, with installs through `npm run setup` (`npm clean-install`)
+- Git and Git Flow AVH
+- `gh`, logged in with the `project` scope for the board moves
 
-On Windows, use Git Bash. Install Node from [nodejs.org](https://nodejs.org/), nvm-windows, or fnm. Install Git Flow AVH from the [AVH wiki](https://github.com/petervanderdoes/gitflow-avh/wiki/Installation), then verify with `git flow version`. Prepare soft-skips init when AVH is missing; start/publish/finish helpers print the same install guide and exit.
+## 🧭 Where It Fits
 
-## 🏗️ Use this template
+`com-udawg-core` is a direct clone of [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) with the shared UdawgOrg files on top. It is Step 1 of the build order in [`com-udawg-infra/PLAN.md`](https://github.com/UdawgOrg/com-udawg-infra/blob/main/PLAN.md), next to `infra` and `contracts`. The specification lives in [`com-udawg-infra`](https://github.com/UdawgOrg/com-udawg-infra): this repo is section 4 of `TEMPLATES.md`.
 
-1. Open [itsaorg/ts-blueprint](https://github.com/itsaorg/ts-blueprint) on GitHub.
-2. Click **Use this template** → **Create a new repository**.
-3. Choose owner, name, and visibility. Create the repository.
-4. On the template dialog, **include all branches** (not only the default). This repo’s CI and Git Flow expect a `develop` branch on the remote. If you already created the repo without it, push `develop` from this template before day-to-day work:
-
-```bash
-git fetch origin
-git checkout develop
-git push -u origin develop
+```mermaid
+flowchart LR
+    Core["@udawgorg/core"]:::core --> Auth["com-udawg-auth"]:::svc
+    Core --> Api["com-udawg-api"]:::svc
+    Core --> Bot["com-udawg-telegram-bot"]:::svc
+    Core --> Dapp["com-udawg-dapp"]:::web
+    Core --> Migrate["npm run migrate:*"]:::job
+    Migrate --> Mongo[("MongoDB legacy + auth")]:::db
+    classDef core fill:#6366f1,color:#fff
+    classDef svc fill:#3b82f6,color:#fff
+    classDef web fill:#22c55e,color:#000
+    classDef job fill:#f59e0b,color:#000
+    classDef db fill:#334155,color:#fff
 ```
 
-5. Clone your new repository and install:
+| Backlog   | What lands here                                                                        |
+| :-------- | :------------------------------------------------------------------------------------- |
+| `CORE-01` | Address checks, `bigint` token maths, and the UDAWG v1 quote helpers.                  |
+| `CORE-02` | TRON address normalizer, `verifyMessageV2`, and the separate TRX and UDAWG unit maths. |
+| `CORE-03` | The legacy bot JSON to MongoDB migration: backup, dry-run, execute, verify.            |
 
-```bash
-git clone <your-repo-HTTPS-URL>
-cd <your-repo-directory>
-npm clean-install
-```
+## 💰 Money Rules
 
-6. For machine probes, install, and the CI gate:
-
-```bash
-npm run setup
-```
-
-`npm clean-install` runs `prepare` (Husky, commit template, gh/npm auth when possible, label sync, git-flow init with tag prefix `v`). Prefer `npm clean-install` for a clean checkout (long form of the old `npm ci` alias). Use `npm install` only when refreshing the lockfile.
-
-## ✏️ Rename checklist
-
-Replace blueprint identity with your package before you publish or open Trusted Publishing:
-
-| Location                            | What to change                                                                               |
-| ----------------------------------- | -------------------------------------------------------------------------------------------- |
-| `package.json`                      | `name`, `description`, `keywords`, `repository.url`, `bugs`, `homepage`, `author`, `funding` |
-| `package-lock.json`                 | Refresh via `npm install` after renaming `package.json`                                      |
-| `NOTICE`                            | Package name and one-line description                                                        |
-| `CHANGELOG.md`                      | Clear or rewrite for your first release (Changesets owns later entries)                      |
-| `.github/CITATION.cff`              | Title, authors, `repository-code`, `url`                                                     |
-| `.github/FUNDING.yml`               | Sponsors handle                                                                              |
-| `configs/typedoc.json`              | `"name"`                                                                                     |
-| `src/**` file banners and examples  | Package import name                                                                          |
-| `tests/consumer/public-api.test.ts` | Uses `package.json` `name` automatically; no edit needed after rename                        |
-| npm Trusted Publishing              | `npm run npm:trust` after the GitHub repo and `release.yml` exist                            |
-| Labels                              | `npm run gh:label:sync` when `gh` is authenticated                                           |
-| GitHub repo settings                | See [Operator / GitHub settings](#️-operator--github-settings)                                |
-| `.github/CODEOWNERS`                | Replace default owners with your org/team                                                    |
-| `.github/SUPPORT.md`                | Point issue links at your repository                                                         |
-
-Do not change portable paths under `.devenv` or the community policy files under `.github/` unless you mean to fork the toolchain.
-
-## ⚙️ Operator / GitHub settings
-
-These cannot live only in git. After creating the repo from the template:
-
-- [ ] Mark the repository as a **Template repository** (Settings → General) if clones should offer “Use this template”
-- [ ] Enable **GitHub Pages** from the `/docs` folder on `main` (or your docs branch)
-- [ ] Protect `main` and `develop` (required checks: `ci` / `check`; dismiss stale reviews as you prefer)
-- [ ] Bind npm **Trusted Publisher** to this repo’s `.github/workflows/release.yml` (`npm run npm:trust` after rename)
-- [ ] Optionally enable **Discussions** so `.github/DISCUSSION_TEMPLATE/` forms appear
-- [ ] Set description, topics, and homepage URL to match the renamed package
-
-## ✅ Readiness
-
-**Ready to use (P0/P1 + closed P2 gaps in-repo):** clone as a GitHub template for day-to-day library work through PR → Changesets → tag → npm Trusted Publishing. Includes publish/finish gate bypasses (policy C), `git:tag:version`, `npm:pack:smoke` in CI, FUNDING/CITATION/Discussion templates, package.json polish (`author`/`funding`/`sideEffects`, no lockfile in tarball), and Changesets-only CHANGELOG ownership.
-
-Release model: `changeset:add` on topic branches → publish opens the PR → merge → finish cleans up → on `release/*` or `hotfix/*` run `changeset:version` → publish into `main` → `npm run git:tag:version -- --push` → `release.yml` publishes → PR `main` into `develop`.
-
-Chore/docs or empty support publish without a bump: `npm run gf:<type>:publish -- --allow-no-changeset` (or confirm on a TTY). Solo finish without an approving review: `npm run gf:<type>:finish -- --allow-unapproved` (or confirm on a TTY). Merged + issue-link gates stay hard.
-
-### P2 backlog (later)
-
-**Still open (upstream / org / optional):**
-
-- [ ] Extra support links in SUPPORT (Discord/forum) if the org has them
-- [ ] Optional Changesets GitHub Action that still respects version-branch rules
-- [ ] Dependabot/Renovate tuning for the eslint/typedoc stack
-- [ ] npm provenance badge after the first real publish
-- [ ] Confirm Trusted Publisher binding after `npm:trust` on a renamed package
-- [ ] Node matrix in CI if `engines.node` ever allows more than `.nvmrc` major `26`
-- [ ] Remove `minimatch` override + TypeDoc patch when upstream supports minimatch >=11.0.1 (**retained, blocked on upstream**)
-- [ ] Consumer clone dry-run checklist (rename → setup → feature → release dry-run)
-- [ ] Org-level template defaults (topics, Pages `docs/`, default branch policy)
-- [ ] Optional monorepo notes (out of scope until needed)
-
-**Closed in this pass:** FUNDING.yml, CITATION.cff, DISCUSSION_TEMPLATE, tag helper, pack smoke in CI, dual `changelog/generate.mjs` removed, devenv helper tests, gate bypasses, package.json polish, operator checklist, README numbering.
+- Every exported amount is a `bigint`. A JavaScript `number` never carries an amount, because UDAWG v1 balances reach about 2.4 × 10²⁶ base units.
+- "sun" is the TRX base unit. UDAWG base units are a separate unit. `toSun` / `fromSun` and `toUdawgBase` / `fromUdawgBase` stay separate functions.
+- In JSON and MongoDB an amount is a decimal string or `Decimal128`.
 
 ## 🗺️ Layout
 
 ```text
+.claude/            Shared workspace rules, settings, agents, skills and commands
 .devenv/            Script library (prepare, setup, lib, tools, deps, utils)
 .husky/             Git hooks (Husky)
-.github/            Issues, PRs, workflows, labels, CONTRIBUTING, FUNDING, CITATION
+.github/            Issue forms, PR template, workflows, labels, CONTRIBUTING, CITATION
 configs/            ESLint, Prettier, Vitest, TypeDoc, tsconfig pieces
-docs/               TypeDoc GitHub Pages site (tracked)
-src/                Library source (`base/`, `types/`, package root)
+docs/               TypeDoc site (tracked)
+src/                Library source
 tests/              Consumer, unit, and devenv helper tests
 ```
 
-`docs/` is the TypeDoc GitHub Pages site. Regenerate with `npm run docify:typedoc` and commit when the public API changes.
+## ⌨️ Key Scripts
 
-## ⌨️ Key scripts
+I run every command through `npm run <script>` or a `./.devenv` script.
 
-| Script                    | Purpose                                                             |
-| ------------------------- | ------------------------------------------------------------------- |
-| `npm run setup`           | Git/Node checks, `npm clean-install` (runs `prepare`), then `check` |
-| `npm run gh:label:sync`   | Sync `.github/labels.json` with `gh`                                |
-| `npm run gh:setup`        | Ensure `gh` auth, then sync labels                                  |
-| `npm run check`           | Typecheck, format, lint, layout, tests, build                       |
-| `npm run npm:pack:smoke`  | Dry-run pack asserts `dist/` is in the publish tarball              |
-| `npm run git:tag:version` | Create (and optionally `--push`) `v*` from `package.json` on `main` |
-| `npm run docify:typedoc`  | Regenerate the Pages site into `docs/`                              |
+| Script                                   | Purpose                                                             |
+| :--------------------------------------- | :------------------------------------------------------------------ |
+| `npm run setup`                          | Git and Node checks, `npm clean-install` (runs `prepare`), `check`  |
+| `npm run check`                          | Typecheck, format, lint, layout, tests, build (the CI gate)         |
+| `npm run gf:feature:start -- <n>-<slug>` | Branch off `develop` for an open issue and move its card            |
+| `npm run changeset:add`                  | Record the version bump on the topic branch                         |
+| `npm run gf:feature:publish`             | Push the branch and open the pull request                           |
+| `npm run gh:issue:create`                | Create an issue from `.github/ISSUE_BODY.md` (or `BODY_FILE`)       |
+| `npm run gh:project:status -- <n> <col>` | Move one issue's card on the Master Roadmap board                   |
+| `npm run gh:milestone:ensure -- <title>` | Create a milestone when it is missing                               |
+| `npm run npm:pack:smoke`                 | Dry-run pack asserts `dist/` is in the publish tarball              |
+| `npm run git:tag:version`                | Create (and optionally `--push`) `v*` from `package.json` on `main` |
+| `npm run docify:typedoc`                 | Regenerate the TypeDoc site into `docs/`                            |
 
-The full script table and prepare/setup order live in [CONTRIBUTING](.github/CONTRIBUTING.md). Tutorials are in [HOW-TO](.github/HOW-TO.md).
+The full script table lives in [CONTRIBUTING](.github/CONTRIBUTING.md). Tutorials are in [HOW-TO](.github/HOW-TO.md).
+
+## 📦 Publishing
+
+`@udawgorg/core` is public on npm under the `udawgorg` org. A `v*` tag push runs `release.yml`, which publishes through npm trusted publishing (OIDC), so no npm token is stored anywhere. The repository is public, so each release carries npm provenance. `npm publish --access` comes from `publishConfig.access`. If the repository ever goes private, `release.yml` sets `NPM_PROVENANCE=false`, because npm makes provenance only for public repositories.
+
+One-time setup, run by an npm owner of `udawgorg` from an up-to-date `develop`:
+
+| Script                              | Purpose                                                 |
+| :---------------------------------- | :------------------------------------------------------ |
+| `npm run npm:publish:local`         | Reserve the name with the `0.0.0` publish (asks first)  |
+| `npm run npm:trust`                 | Link `release.yml` as the trusted publisher (needs 2FA) |
+| `npm run npm:deprecate:reservation` | Deprecate `0.0.0` once the first real release is on npm |
 
 ## 🔗 Links
 
