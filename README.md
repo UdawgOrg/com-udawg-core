@@ -85,6 +85,7 @@ I run every command through `npm run <script>` or a `./.devenv` script.
 | `npm run gh:milestone:ensure -- <title>` | Create a milestone when it is missing                               |
 | `npm run npm:pack:smoke`                 | Dry-run pack asserts `dist/` is in the publish tarball              |
 | `npm run git:tag:version`                | Create (and optionally `--push`) `v*` from `package.json` on `main` |
+| `npm run gf:release:backmerge`           | Merge `main` back into `develop` through a PR after a release       |
 | `npm run docify:typedoc`                 | Regenerate the TypeDoc site into `docs/`                            |
 
 The full script table lives in [CONTRIBUTING](.github/CONTRIBUTING.md). Tutorials are in [HOW-TO](.github/HOW-TO.md).
