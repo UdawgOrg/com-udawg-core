@@ -64,7 +64,7 @@ SPDX-License-Identifier: Apache-2.0
 
 ## 🎯 This Repository: `com-udawg-core`
 
-- This repo publishes `@udawgorg/core` (restricted). Every exported amount is a `bigint`. `toSun` and `toUdawgBase` stay separate functions.
+- This repo publishes `@udawgorg/core` (public on npm, trusted publishing from `release.yml`). Every exported amount is a `bigint`. `toSun` and `toUdawgBase` stay separate functions.
 - The UDAWG v1 quote helpers match `TOKEN-AND-CONTRACTS.md` §1.3 and §1.4 exactly, including the live fee tier and the 60/20/20 routing. Tests compare them with the contract's `exchangeValue`.
 - Migration runs only through `npm run migrate:backup`, `migrate:dry-run`, `migrate:execute`, and `migrate:verify`, each with `-- --source=<path>`. `migrate:dry-run` never opens MongoDB.
 - Service models stay in the service that owns the database. Nothing here connects to MongoDB at import time.

@@ -15,6 +15,7 @@ The shared library of the UpDawg platform. It holds the TRON address checks, the
   - [💰 Money Rules](#-money-rules)
   - [🗺️ Layout](#️-layout)
   - [⌨️ Key Scripts](#️-key-scripts)
+  - [📦 Publishing](#-publishing)
   - [🔗 Links](#-links)
 
 ## 📋 Requirements
@@ -87,6 +88,18 @@ I run every command through `npm run <script>` or a `./.devenv` script.
 | `npm run docify:typedoc`                 | Regenerate the TypeDoc site into `docs/`                            |
 
 The full script table lives in [CONTRIBUTING](.github/CONTRIBUTING.md). Tutorials are in [HOW-TO](.github/HOW-TO.md).
+
+## 📦 Publishing
+
+`@udawgorg/core` is public on npm under the `udawgorg` org. A `v*` tag push runs `release.yml`, which publishes through npm trusted publishing (OIDC), so no npm token is stored anywhere. The repository is public, so each release carries npm provenance. `npm publish --access` comes from `publishConfig.access`. If the repository ever goes private, `release.yml` sets `NPM_PROVENANCE=false`, because npm makes provenance only for public repositories.
+
+One-time setup, run by an npm owner of `udawgorg` from an up-to-date `develop`:
+
+| Script                              | Purpose                                                 |
+| :---------------------------------- | :------------------------------------------------------ |
+| `npm run npm:publish:local`         | Reserve the name with the `0.0.0` publish (asks first)  |
+| `npm run npm:trust`                 | Link `release.yml` as the trusted publisher (needs 2FA) |
+| `npm run npm:deprecate:reservation` | Deprecate `0.0.0` once the first real release is on npm |
 
 ## 🔗 Links
 
