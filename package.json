@@ -96,6 +96,8 @@
     "setup": "node .devenv/setup.mjs",
     "git:setup": "node .devenv/tools/git/setup.mjs",
     "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
+    "git:switch": "node .devenv/tools/git/switch.mjs",
+    "git:sync:base": "node .devenv/tools/git/sync-base.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
     "gf:setup": "node .devenv/tools/git-flow/setup.mjs",
@@ -116,6 +118,7 @@
     "gf:support:start": "node .devenv/tools/git-flow/support/start.mjs",
     "gf:support:publish": "node .devenv/tools/git-flow/support/publish.mjs",
     "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs",
+    "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",
     "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
     "gh:issue:create": "node .devenv/tools/gh/issue/create.mjs",
     "gh:issue:preview": "node .devenv/tools/gh/issue/preview.mjs",
@@ -138,6 +141,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.1",
     "prettier": "^3.9.10",
+    "tronweb": "^6.5.2",
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.71.1",
@@ -149,6 +153,11 @@
   "lint-staged": {
     "*.{ts,js,mjs,cjs,json,md,yml,yaml}": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --write",
     "*.ts": "eslint --config configs/eslint.config.js --fix"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@scure/base": "^2.4.0"
   },
   "private": false,
   "githubProject": {
