@@ -207,3 +207,6 @@ prompt.txt
 #    overrides and session worktrees are not.
 .claude/settings.local.json
 .claude/worktrees/
+
+# 🗄️ .data/: local migration backups, dry-run reports and legacy snapshots (user data, never commit)
+.data/
