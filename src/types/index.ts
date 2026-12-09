@@ -4,7 +4,7 @@
  * Interfaces for the blueprint public contracts and config.
  *
  * HOW TO RUN:
- *   import type {} from "@itsaorg/ts-blueprint";
+ *   import type {} from "@udawgorg/core";
  *
  * ---------------------------------------------------------------
  * Copyright 2025-2026 © Astitv Singh <https://github.com/astitvsingh>.
