@@ -1,7 +1,7 @@
 {
   "name": "@udawgorg/core",
   "description": "UpDawg shared library: TRON address checks, BigInt TRX (sun) and UDAWG base-unit maths, UDAWG v1 quote helpers, and the legacy bot JSON to MongoDB migrator.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
