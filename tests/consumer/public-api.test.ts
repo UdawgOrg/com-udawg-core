@@ -26,11 +26,43 @@ const pkg = JSON.parse(readFileSync(new URL("../../package.json", import.meta.ur
 
 describe("public API", () => {
   it("loads the package entry and keeps a single root export", () => {
-    expect(Object.keys(api)).toEqual([]);
+    expect(Object.keys(api).sort()).toEqual(
+      [
+        "SUN_PER_TRX",
+        "TRON_ADDRESS_PREFIX",
+        "TRON_MESSAGE_PREFIX",
+        "TRX_DECIMALS",
+        "UDAWG_BASE_PER_UDAWG",
+        "UDAWG_DECIMALS",
+        "UDAWG_V1",
+        "fromSun",
+        "fromUdawgBase",
+        "hashMessageV2",
+        "isTronAddress",
+        "normalizeTronAddress",
+        "priceSunPerTrillion",
+        "quoteBuy",
+        "quoteSell",
+        "recoverMessageV2Address",
+        "sun",
+        "toSun",
+        "toUdawgBase",
+        "tronAddressFromBytes",
+        "tronAddressToHex",
+        "udawgBase",
+        "udawgV1FeeTier",
+        "udawgValueInSun",
+        "verifyMessageV2",
+      ].sort(),
+    );
     expect(typeof pkg.name).toBe("string");
     expect(pkg.name.length).toBeGreaterThan(0);
     expect(Object.keys(pkg.exports)).toEqual(["."]);
-    expect(pkg.dependencies ?? {}).toEqual({});
+    expect(Object.keys(pkg.dependencies ?? {}).sort()).toEqual([
+      "@noble/curves",
+      "@noble/hashes",
+      "@scure/base",
+    ]);
   });
 
   it("rejects a deep import", () => {
