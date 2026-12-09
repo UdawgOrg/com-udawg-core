@@ -40,6 +40,7 @@ import {
   logSkip,
   packageNameExistsOnRegistry,
   readPackageIdentity,
+  readPublishAccess,
   readPublishedVersion,
   requireNpmWhoami,
   run,
@@ -86,7 +87,7 @@ async function main() {
   }
 
   const confirmed = await askYesNo(
-    `Publish ${name}@${version} (${spec}) with --access public (no provenance) to reserve the name?`,
+    `Publish ${name}@${version} (${spec}) with --access ${readPublishAccess()} (no provenance) to reserve the name?`,
     false,
   );
   if (!confirmed) {
@@ -103,7 +104,7 @@ async function main() {
   logInfo(`Dist-tag: ${resolved.tag} (${resolved.reason})`);
 
   logGo(`Publishing ${name}@${version} as ${resolved.tag}…`);
-  run(`npm publish --access public --tag ${resolved.tag}`);
+  run(`npm publish --access ${readPublishAccess()} --tag ${resolved.tag}`);
 
   const after = await waitForPackageNameOnRegistry(name, {
     timeoutMs: 300_000,

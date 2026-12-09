@@ -42,6 +42,7 @@ import {
   logSkip,
   packageSpecExistsOnRegistry,
   readPackageIdentity,
+  readPublishAccess,
   run,
 } from "../../../lib/tool-lib.mjs";
 import { listPublishedVersions } from "../listPublishedVersions.mjs";
@@ -71,7 +72,7 @@ function main() {
     process.env.GITHUB_ACTIONS && process.env.NPM_PROVENANCE !== "false" ? " --provenance" : "";
   const tagFlag = ` --tag ${resolved.tag}`;
   logGo(`Publishing ${spec}${provenance ? " with provenance" : ""} as ${resolved.tag}…`);
-  run(`npm publish --access public${provenance}${tagFlag}`);
+  run(`npm publish --access ${readPublishAccess()}${provenance}${tagFlag}`);
   logOk(`Published ${spec} (dist-tag ${resolved.tag}).`);
   boxDone("npm:publish:worker");
   process.exitCode = 0;

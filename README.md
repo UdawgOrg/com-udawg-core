@@ -91,7 +91,7 @@ The full script table lives in [CONTRIBUTING](.github/CONTRIBUTING.md). Tutorial
 
 ## 📦 Publishing
 
-`@udawgorg/core` is public on npm under the `udawgorg` org. A `v*` tag push runs `release.yml`, which publishes through npm trusted publishing (OIDC), so no npm token is stored anywhere. While this repository is private, `release.yml` sets `NPM_PROVENANCE=false`, because npm makes provenance only for public repositories.
+`@udawgorg/core` is public on npm under the `udawgorg` org. A `v*` tag push runs `release.yml`, which publishes through npm trusted publishing (OIDC), so no npm token is stored anywhere. The repository is public, so each release carries npm provenance. `npm publish --access` comes from `publishConfig.access`. If the repository ever goes private, `release.yml` sets `NPM_PROVENANCE=false`, because npm makes provenance only for public repositories.
 
 One-time setup, run by an npm owner of `udawgorg` from an up-to-date `develop`:
 
