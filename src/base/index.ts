@@ -4,7 +4,7 @@
  * Classes and enumerations that implement the blueprint contracts.
  *
  * HOW TO RUN:
- *   import {} from "@itsaorg/ts-blueprint";
+ *   import {} from "@udawgorg/core";
  *
  * ---------------------------------------------------------------
  * Copyright 2025-2026 © Astitv Singh <https://github.com/astitvsingh>.
