@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SellQuote</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#burnedbase">burnedBase</a><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#feebase">feeBase</a><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#netbase">netBase</a><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#ownerbase">ownerBase</a><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#poolbase">poolBase</a><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#trxoutsun">trxOutSun</a><span class="tsd-signature-symbol">:</span> <a href="../types/Sun.html" class="tsd-signature-type tsd-kind-type-alias">Sun</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#udawginbase">udawgInBase</a><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/4cbaae9cecea0ddcc4144c7689bb3f0a3896f731/src/types/sell-quote.ts#L21">types/sell-quote.ts:21</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/b74f251e971d59c686ff4ad3818448f4928b93ef/src/types/sell-quote.ts#L21">types/sell-quote.ts:21</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -40,49 +40,49 @@
 <div class="tsd-comment tsd-typography"><p>Burned: <code>net</code> plus the rest of the fee, or the whole amount when the owner is renounced.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/4cbaae9cecea0ddcc4144c7689bb3f0a3896f731/src/types/sell-quote.ts#L35">types/sell-quote.ts:35</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/b74f251e971d59c686ff4ad3818448f4928b93ef/src/types/sell-quote.ts#L35">types/sell-quote.ts:35</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="feebase"><code class="tsd-tag">Readonly</code><span>fee<wbr/>Base</span><a href="#feebase" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">feeBase</span><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a></div>
 <div class="tsd-comment tsd-typography"><p><code>amount × sellFees ÷ 10,000</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/4cbaae9cecea0ddcc4144c7689bb3f0a3896f731/src/types/sell-quote.ts#L25">types/sell-quote.ts:25</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/b74f251e971d59c686ff4ad3818448f4928b93ef/src/types/sell-quote.ts#L25">types/sell-quote.ts:25</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="netbase"><code class="tsd-tag">Readonly</code><span>net<wbr/>Base</span><a href="#netbase" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">netBase</span><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a></div>
 <div class="tsd-comment tsd-typography"><p><code>amount − fee</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/4cbaae9cecea0ddcc4144c7689bb3f0a3896f731/src/types/sell-quote.ts#L27">types/sell-quote.ts:27</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/b74f251e971d59c686ff4ad3818448f4928b93ef/src/types/sell-quote.ts#L27">types/sell-quote.ts:27</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ownerbase"><code class="tsd-tag">Readonly</code><span>owner<wbr/>Base</span><a href="#ownerbase" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ownerBase</span><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a></div>
 <div class="tsd-comment tsd-typography"><p>60% of the fee, transferred to the owner. Zero when the owner is renounced.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/4cbaae9cecea0ddcc4144c7689bb3f0a3896f731/src/types/sell-quote.ts#L31">types/sell-quote.ts:31</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/b74f251e971d59c686ff4ad3818448f4928b93ef/src/types/sell-quote.ts#L31">types/sell-quote.ts:31</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="poolbase"><code class="tsd-tag">Readonly</code><span>pool<wbr/>Base</span><a href="#poolbase" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">poolBase</span><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a></div>
 <div class="tsd-comment tsd-typography"><p>20% of the fee, added to the HODL pool. Zero when the owner is renounced.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/4cbaae9cecea0ddcc4144c7689bb3f0a3896f731/src/types/sell-quote.ts#L33">types/sell-quote.ts:33</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/b74f251e971d59c686ff4ad3818448f4928b93ef/src/types/sell-quote.ts#L33">types/sell-quote.ts:33</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="trxoutsun"><code class="tsd-tag">Readonly</code><span>trx<wbr/>Out<wbr/>Sun</span><a href="#trxoutsun" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">trxOutSun</span><span class="tsd-signature-symbol">:</span> <a href="../types/Sun.html" class="tsd-signature-type tsd-kind-type-alias">Sun</a></div>
 <div class="tsd-comment tsd-typography"><p>TRX paid to the seller: <code>reserve × net ÷ totalSupply</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/4cbaae9cecea0ddcc4144c7689bb3f0a3896f731/src/types/sell-quote.ts#L29">types/sell-quote.ts:29</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/b74f251e971d59c686ff4ad3818448f4928b93ef/src/types/sell-quote.ts#L29">types/sell-quote.ts:29</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="udawginbase"><code class="tsd-tag">Readonly</code><span>udawg<wbr/>In<wbr/>Base</span><a href="#udawginbase" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">udawgInBase</span><span class="tsd-signature-symbol">:</span> <a href="../types/UdawgBase.html" class="tsd-signature-type tsd-kind-type-alias">UdawgBase</a></div>
 <div class="tsd-comment tsd-typography"><p>UDAWG passed to <code>sell()</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/4cbaae9cecea0ddcc4144c7689bb3f0a3896f731/src/types/sell-quote.ts#L23">types/sell-quote.ts:23</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/UdawgOrg/com-udawg-core/blob/b74f251e971d59c686ff4ad3818448f4928b93ef/src/types/sell-quote.ts#L23">types/sell-quote.ts:23</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
