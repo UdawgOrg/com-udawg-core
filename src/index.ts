@@ -44,6 +44,24 @@ export type { UdawgV2StakeAccount } from "./types/udawg-v2-stake-account.js";
 export type { UdawgV2StakePool } from "./types/udawg-v2-stake-pool.js";
 export type { UdawgV2State } from "./types/udawg-v2-state.js";
 export type { UdawgV2TransferQuote } from "./types/udawg-v2-transfer-quote.js";
+export type { ActivityChannel } from "./types/activity-channel.js";
+export type { ActivityDto } from "./types/activity-dto.js";
+export type { ActivityEntryDto } from "./types/activity-entry-dto.js";
+export type { ActivityEntryRole } from "./types/activity-entry-role.js";
+export type { ActivityKind } from "./types/activity-kind.js";
+export type { AdminAuditLogDto } from "./types/admin-audit-log-dto.js";
+export type { IdentityLinkDto } from "./types/identity-link-dto.js";
+export type { IdentityProvider } from "./types/identity-provider.js";
+export type { LegacyStatementDto } from "./types/legacy-statement-dto.js";
+export type { LegacyStatementType } from "./types/legacy-statement-type.js";
+export type { LegacyUserDto } from "./types/legacy-user-dto.js";
+export type { PointCurrency } from "./types/point-currency.js";
+export type { PointLedgerDto } from "./types/point-ledger-dto.js";
+export type { ReserveSnapshotDto } from "./types/reserve-snapshot-dto.js";
+export type { UserDto } from "./types/user-dto.js";
+export type { UserInfoDto } from "./types/user-info-dto.js";
+export type { UserRole } from "./types/user-role.js";
+export type { UserStatus } from "./types/user-status.js";
 export {
   isTronAddress,
   normalizeTronAddress,
@@ -95,3 +113,21 @@ export {
   udawgV2RentalSplit,
   udawgV2StakeEarned,
 } from "./udawg-v2/staking.js";
+export {
+  ACTIVITY_CHANNELS,
+  ACTIVITY_ENTRY_ROLES,
+  ACTIVITY_KINDS,
+  IDENTITY_PROVIDERS,
+  isActivityChannel,
+  isActivityEntryRole,
+  isActivityKind,
+  isIdentityProvider,
+  isLegacyStatementType,
+  isPointCurrency,
+  isUserRole,
+  isUserStatus,
+  LEGACY_STATEMENT_TYPES,
+  POINT_CURRENCIES,
+  USER_ROLES,
+  USER_STATUSES,
+} from "./dto/enums.js";
