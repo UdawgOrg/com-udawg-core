@@ -27,7 +27,7 @@ The shared library of the UpDawg platform. It holds the TRON address checks, the
 
 ## 🧭 Where It Fits
 
-`com-udawg-core` is a direct clone of [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) with the shared UdawgOrg files on top. It is Step 1 of the build order in [`com-udawg-infra/PLAN.md`](https://github.com/UdawgOrg/com-udawg-infra/blob/main/PLAN.md), next to `infra` and `contracts`. The specification lives in [`com-udawg-infra`](https://github.com/UdawgOrg/com-udawg-infra): this repo is section 4 of `TEMPLATES.md`.
+`com-udawg-core` is a direct clone of [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) with the shared UdawgOrg files on top. It is Step 1 of the build order in [`com-udawg-infra/PLAN.md`](https://github.com/UdawgOrg/com-udawg-infra/blob/main/PLAN.md), next to `infra` and `contracts`. The specification lives in [`com-udawg-infra`](https://github.com/UdawgOrg/com-udawg-infra): this repo is section 4 of `manuals/TEMPLATES.md`.
 
 ```mermaid
 flowchart LR
