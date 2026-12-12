@@ -9,7 +9,7 @@ This file is the shared rule set for every repository in the `com.udawg/` worksp
 
 ## 📚 Read First
 
-Before I change code or architecture, I read `com-udawg-infra/README.md`, then in order: `ARCHITECTURE.md`, `TOKEN-AND-CONTRACTS.md`, `PLAN.md`, `KT.md`, `TEMPLATES.md`, `DEPLOYMENT-TUTORIAL-GUIDE.md`, `MAINTENANCE-TUTORIAL-GUIDE.md`. A decision marked `✅ Locked` in `ARCHITECTURE.md` §1 changes only by editing that table first. `D16` (settlement) is pending and is not built.
+Before I change code or architecture, I read `com-udawg-infra/README.md`, then in order from `com-udawg-infra/manuals/`: `ARCHITECTURE.md`, `TOKEN-AND-CONTRACTS.md`, `PLAN.md`, `KT.md`, `TEMPLATES.md`, `DEPLOYMENT-TUTORIAL-GUIDE.md`, `MAINTENANCE-TUTORIAL-GUIDE.md`. A decision marked `✅ Locked` in `manuals/ARCHITECTURE.md` §1 changes only by editing that table first. `D16` (settlement) is pending and is not built.
 
 ## ⚙️ Runtime and Tooling
 
@@ -27,7 +27,7 @@ When a repository needs a command that no script covers yet, I add the script fi
 2. It opens with the blueprint header block: an emoji title, what it does, a `HOW TO RUN:` example, and the Apache-2.0 license lines.
 3. It runs commands through `.devenv/lib/tool-lib.mjs` (`run`, `forwardedArgs`, `logGo`, `logOk`, `logSkip`), takes its arguments after `--`, and exits non-zero on failure.
 4. I add an `npm run` entry named `<area>:<topic>:<action>` that calls `node .devenv/...`.
-5. I list it in `KT.md` §2 and, when it is shared by every repository, in `TEMPLATES.md` §2.
+5. I list it in `com-udawg-infra/manuals/KT.md` §2 and, when it is shared by every repository, in `com-udawg-infra/manuals/TEMPLATES.md` §2.
 
 A script lands through the same issue, branch, and pull request as any other change.
 
@@ -65,6 +65,6 @@ SPDX-License-Identifier: Apache-2.0
 ## 🎯 This Repository: `com-udawg-core`
 
 - This repo publishes `@udawgorg/core` (public on npm, trusted publishing from `release.yml`). Every exported amount is a `bigint`. `toSun` and `toUdawgBase` stay separate functions.
-- The UDAWG v1 quote helpers match `TOKEN-AND-CONTRACTS.md` §1.3 and §1.4 exactly, including the live fee tier and the 60/20/20 routing. Tests compare them with the contract's `exchangeValue`.
+- The UDAWG v1 quote helpers match `com-udawg-infra/manuals/TOKEN-AND-CONTRACTS.md` §1.3 and §1.4 exactly, including the live fee tier and the 60/20/20 routing. Tests compare them with the contract's `exchangeValue`.
 - Migration runs only through `npm run migrate:backup`, `migrate:dry-run`, `migrate:execute`, and `migrate:verify`, each with `-- --source=<path>`. `migrate:dry-run` never opens MongoDB.
 - Service models stay in the service that owns the database. Nothing here connects to MongoDB at import time.
