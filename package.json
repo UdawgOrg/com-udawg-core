@@ -105,6 +105,7 @@
     "git:pull": "node .devenv/tools/git/pull.mjs",
     "git:upstream:set": "node .devenv/tools/git/upstream/set.mjs",
     "git:tag:verify": "node .devenv/tools/git/verify-tag.mjs",
+    "git:commit": "node .devenv/tools/git/commit.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
     "gf:setup": "node .devenv/tools/git-flow/setup.mjs",
