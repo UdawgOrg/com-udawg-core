@@ -27,7 +27,7 @@ The shared library of the UpDawg platform. It holds the TRON address checks, the
 
 ## 🧭 Where It Fits
 
-`com-udawg-core` is a direct clone of [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) with the shared UdawgOrg files on top. It is Step 1 of the build order in [`com-udawg-infra/PLAN.md`](https://github.com/UdawgOrg/com-udawg-infra/blob/main/PLAN.md), next to `infra` and `contracts`. The specification lives in [`com-udawg-infra`](https://github.com/UdawgOrg/com-udawg-infra): this repo is section 4 of `TEMPLATES.md`.
+`com-udawg-core` is a direct clone of [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) with the shared UdawgOrg files on top. It is Step 1 of the build order in [`com-udawg-infra/PLAN.md`](https://github.com/UdawgOrg/com-udawg-infra/blob/main/PLAN.md), next to `infra` and `contracts`. The specification lives in [`com-udawg-infra`](https://github.com/UdawgOrg/com-udawg-infra): this repo is section 4 of `manuals/TEMPLATES.md`.
 
 ```mermaid
 flowchart LR
@@ -85,6 +85,8 @@ I run every command through `npm run <script>` or a `./.devenv` script.
 | `npm run gh:milestone:ensure -- <title>` | Create a milestone when it is missing                               |
 | `npm run npm:pack:smoke`                 | Dry-run pack asserts `dist/` is in the publish tarball              |
 | `npm run git:tag:version`                | Create (and optionally `--push`) `v*` from `package.json` on `main` |
+| `npm run gf:release:backmerge`           | Merge `main` back into `develop` through a PR after a release       |
+| `npm run git:pull`                       | Fast-forward the current branch from origin (no merge or rebase)    |
 | `npm run docify:typedoc`                 | Regenerate the TypeDoc site into `docs/`                            |
 
 The full script table lives in [CONTRIBUTING](.github/CONTRIBUTING.md). Tutorials are in [HOW-TO](.github/HOW-TO.md).

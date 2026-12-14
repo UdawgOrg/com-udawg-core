@@ -1,7 +1,7 @@
 {
   "name": "@udawgorg/core",
   "description": "UpDawg shared library: TRON address checks, BigInt TRX (sun) and UDAWG base-unit maths, UDAWG v1 quote helpers, and the legacy bot JSON to MongoDB migrator.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -102,6 +102,10 @@
     "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
     "git:switch": "node .devenv/tools/git/switch.mjs",
     "git:sync:base": "node .devenv/tools/git/sync-base.mjs",
+    "git:pull": "node .devenv/tools/git/pull.mjs",
+    "git:upstream:set": "node .devenv/tools/git/upstream/set.mjs",
+    "git:tag:verify": "node .devenv/tools/git/verify-tag.mjs",
+    "git:commit": "node .devenv/tools/git/commit.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
     "gf:setup": "node .devenv/tools/git-flow/setup.mjs",
@@ -119,10 +123,14 @@
     "gf:release:start": "node .devenv/tools/git-flow/release/start.mjs",
     "gf:release:publish": "node .devenv/tools/git-flow/release/publish.mjs",
     "gf:release:finish": "node .devenv/tools/git-flow/release/finish.mjs",
+    "gf:release:backmerge": "node .devenv/tools/git-flow/release/backmerge.mjs",
     "gf:support:start": "node .devenv/tools/git-flow/support/start.mjs",
     "gf:support:publish": "node .devenv/tools/git-flow/support/publish.mjs",
     "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs",
     "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",
+    "npm:deps:outdated": "node .devenv/tools/npm/deps/outdated.mjs",
+    "npm:deps:update": "node .devenv/tools/npm/deps/update.mjs",
+    "npm:deps:remove": "node .devenv/tools/npm/deps/remove.mjs",
     "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
     "gh:issue:create": "node .devenv/tools/gh/issue/create.mjs",
     "gh:issue:preview": "node .devenv/tools/gh/issue/preview.mjs",
@@ -130,7 +138,14 @@
     "gh:pr:checks": "node .devenv/tools/gh/pr/checks.mjs",
     "gh:comment:create": "node .devenv/tools/gh/comment/create.mjs",
     "gh:run:watch": "node .devenv/tools/gh/run/watch.mjs",
-    "gh:milestone:ensure": "node .devenv/tools/gh/milestone/ensure.mjs"
+    "gh:milestone:ensure": "node .devenv/tools/gh/milestone/ensure.mjs",
+    "gh:pr:assign": "node .devenv/tools/gh/pr/assign.mjs",
+    "gh:pr:dependabot": "node .devenv/tools/gh/pr/dependabot.mjs",
+    "gh:release:status": "node .devenv/tools/gh/release/status.mjs",
+    "gh:run:logs": "node .devenv/tools/gh/run/logs.mjs",
+    "gh:run:rerun": "node .devenv/tools/gh/run/rerun.mjs",
+    "gh:tls:check": "node .devenv/tools/gh/tls/check.mjs",
+    "gh:cli:upgrade": "node .devenv/tools/gh/cli/upgrade.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
