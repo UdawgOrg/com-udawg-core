@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- 1f68514: Add UDAWG v1 HODL/exchange helpers and full UDAWG v2 types and BigInt maths
+- 367e18f: Add shared auth, platform, and legacy DTOs and enum guards
+
 ## 0.1.0
 
 ### Minor Changes
