@@ -15,6 +15,7 @@ The shared library of the UpDawg platform. It holds the TRON address checks, the
   - [💰 Money Rules](#-money-rules)
   - [🗺️ Layout](#️-layout)
   - [⌨️ Key Scripts](#️-key-scripts)
+  - [🔐 Env Files](#-env-files)
   - [📦 Publishing](#-publishing)
   - [🔗 Links](#-links)
 
@@ -63,6 +64,7 @@ flowchart LR
 .devenv/            Script library (prepare, setup, lib, tools, deps, utils)
 .husky/             Git hooks (Husky)
 .github/            Issue forms, PR template, workflows, labels, CONTRIBUTING, CITATION
+.envs/              Documented env samples (real files are gitignored)
 configs/            ESLint, Prettier, Vitest, TypeDoc, tsconfig pieces
 docs/               TypeDoc site (tracked)
 src/                Library source
@@ -76,7 +78,9 @@ I run every command through `npm run <script>` or a `./.devenv` script.
 | Script                                   | Purpose                                                             |
 | :--------------------------------------- | :------------------------------------------------------------------ |
 | `npm run setup`                          | Git and Node checks, `npm clean-install` (runs `prepare`), `check`  |
-| `npm run check`                          | Typecheck, format, lint, layout, tests, build (the CI gate)         |
+| `npm run check`                          | Typecheck, format, lint, layout, env, tests, build (the CI gate)    |
+| `npm run env:init`                       | Create missing `.envs/` files from the samples (never overwrites)   |
+| `npm run env:check`                      | Check the `.envs/` samples and any real env files                   |
 | `npm run gf:feature:start -- <n>-<slug>` | Branch off `develop` for an open issue and move its card            |
 | `npm run changeset:add`                  | Record the version bump on the topic branch                         |
 | `npm run gf:feature:publish`             | Push the branch and open the pull request                           |
@@ -90,6 +94,14 @@ I run every command through `npm run <script>` or a `./.devenv` script.
 | `npm run docify:typedoc`                 | Regenerate the TypeDoc site into `docs/`                            |
 
 The full script table lives in [CONTRIBUTING](.github/CONTRIBUTING.md). Tutorials are in [HOW-TO](.github/HOW-TO.md).
+
+## 🔐 Env Files
+
+I run `npm run setup` once; its `prepare` step runs `npm run env:init`, which creates the real `.envs/` files from the committed samples. The layout and load order are in [`com-udawg-infra/manuals/LOCAL-DEV-GUIDE.md`](https://github.com/UdawgOrg/com-udawg-infra/blob/main/manuals/LOCAL-DEV-GUIDE.md) §3.
+
+- The published library never reads `.envs/` and never loads env files on import.
+- Only the `npm run migrate:*` wrapper loads `.envs/` (Node's built-in `process.loadEnvFile`, no dotenv). A value set in the shell always wins.
+- `MONGO_URL` is the only runtime variable. `migrate:backup` and `migrate:dry-run` never need it; `migrate:execute` and `migrate:verify` use the `udawg-migrate` user from `.envs/.env.development.local`.
 
 ## 📦 Publishing
 
