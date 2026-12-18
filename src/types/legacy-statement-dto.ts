@@ -1,7 +1,7 @@
 /** ==============================================================
  * 📜 Shared legacy statement DTO
  * ---------------------------------------------------------------
- * Serializable representation of `legacy.statement` archive rows
+ * Serializable representation of `com-udawg-legacy-bot-db.statement` archive rows
  * (ARCHITECTURE.md §3.4). Amounts and fees stay decimal strings.
  *
  * HOW TO RUN:

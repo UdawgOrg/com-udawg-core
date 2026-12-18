@@ -17,6 +17,9 @@
   - [🏷️ Labels](#️-labels)
   - [🔀 Open a pull request](#-open-a-pull-request)
   - [✅ Required check](#-required-check)
+  - [🧭 Where it fits](#-where-it-fits)
+  - [🔐 Env files](#-env-files)
+  - [📦 Publishing](#-publishing)
   - [📘 How-to FAQ](#-how-to-faq)
 
 Follow the steps in order the first time. Later changes can start at [Start a branch](#-start-a-branch). Step-by-step tutorials live in [HOW-TO.md](HOW-TO.md).
@@ -289,6 +292,38 @@ That command typechecks, checks formatting, lints, checks layout, runs tests, th
 ```bash
 npm run vitest:coverage
 ```
+
+## 🧭 Where it fits
+
+`com-udawg-core` is a direct clone of [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint), with the shared UdawgOrg files on top. It is Step 1 of the build order in [`com-udawg-infra/manuals/PLAN.md`](https://github.com/UdawgOrg/com-udawg-infra/blob/main/manuals/PLAN.md), next to `infra` and `contracts`. The specification lives in `com-udawg-infra/manuals/TEMPLATES.md` §4.
+
+```mermaid
+%%{init: {"theme": "base"}}%%
+flowchart LR
+  core["🐶 @udawgorg/core"] --> auth["🔐 com-udawg-auth"]
+  core --> api["🔗 com-udawg-api"]
+  core --> bot["🤖 com-udawg-telegram-bot"]
+  core --> dapp["🪙 com-udawg-dapp"]
+  core --> migrate["🚚 npm run migrate:*"] --> mongo[("🍃 com-udawg-legacy-bot-db + com-udawg-auth-db")]
+  classDef violet fill:#6d28d9,stroke:#4c1d95,color:#ffffff
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  class core violet
+  class auth,api,bot,dapp sky
+  class migrate,mongo amber
+```
+
+## 🔐 Env files
+
+`npm run setup` runs `prepare`, which runs `npm run env:init` and creates the real `.envs/` files from the committed samples. The layout and the load order are in [`com-udawg-infra/manuals/LOCAL-DEV-GUIDE.md`](https://github.com/UdawgOrg/com-udawg-infra/blob/main/manuals/LOCAL-DEV-GUIDE.md) §3.
+
+- The published library never reads `.envs/` and never loads env files on import.
+- Only the `npm run migrate:*` wrapper loads `.envs/`, with Node's built-in `process.loadEnvFile` (no dotenv). A value set in the shell always wins.
+- `MONGO_URL` is the only runtime variable. `migrate:backup` and `migrate:dry-run` never need it. `migrate:execute` and `migrate:verify` use the `com-udawg-migrate` user from `.envs/.env.development.local`.
+
+## 📦 Publishing
+
+A `v*` tag push runs `release.yml`, which publishes to npm through trusted publishing (OIDC), so no npm token is stored anywhere. The repository is public, so each release carries npm provenance. The access level comes from `publishConfig.access` (`public`).
 
 ## 📘 How-to FAQ
 

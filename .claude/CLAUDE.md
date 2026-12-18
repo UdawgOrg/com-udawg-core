@@ -44,10 +44,10 @@ I create, publish, and finish branches only with these Git Flow scripts from `it
 
 ## 💰 Money and Chain Rules
 
-- 100% non-custodial and crypto-only (D2). No fiat rails, no custodial wallets, no server-held signing keys. Imported bot balances stay in `legacy.users` until withdrawn.
+- 100% non-custodial and crypto-only (D2). No fiat rails, no custodial wallets, no server-held signing keys. Imported bot balances stay in `com-udawg-legacy-bot-db.users` until withdrawn.
 - Token and TRX amounts are `bigint` in TypeScript and decimal strings or `Decimal128` in MongoDB (D14). I never use a JavaScript `number` for an amount. `toSun` (TRX) and `toUdawgBase` (UDAWG) stay separate.
 - UDAWG v1 is `TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k` (6 decimals, immutable). Contracts deploy only through the timelocked multisig proposal.
-- Each service writes only its own MongoDB database (`auth`, `platform`, `analytics`, `legacy`). The Telegram adapter has no database.
+- Each service writes only its own MongoDB database (`com-udawg-auth-db`, `com-udawg-api-db`, `com-udawg-analytics-db`, `com-udawg-legacy-bot-db`). The Telegram adapter has no database.
 
 ## ✍️ Writing Voice
 

@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🔗 Shared identity link DTO
  * ---------------------------------------------------------------
- * Serializable representation of `auth.identityLinks`
+ * Serializable representation of `com-udawg-auth-db.identityLinks`
  * (ARCHITECTURE.md §3.1).
  *
  * HOW TO RUN:

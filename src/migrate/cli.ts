@@ -8,7 +8,7 @@
  * HOW TO RUN:
  *   npm run migrate:dry-run -- --source=../udawg-game-bot/data/udawg-game-bot
  *   npm run migrate:execute -- --source=<dir> --utc-offset=+05:30
- *   MONGO_URL=mongodb://udawg-migrate:…@host:27017/?authSource=admin npm run migrate:verify -- --source=<dir>
+ *   npm run migrate:verify -- --source=<dir>   # MONGO_URL from the shell or .envs/
  *
  * Options:
  *   --source=<dir>             the bot's data folder (required)

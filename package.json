@@ -1,7 +1,7 @@
 {
   "name": "@udawgorg/core",
   "description": "UpDawg shared library: TRON address checks, BigInt TRX (sun) and UDAWG base-unit maths, UDAWG v1 quote helpers, and the legacy bot JSON to MongoDB migrator.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -66,6 +66,8 @@
     "eslint:lint": "node .devenv/deps/eslint/lint.mjs",
     "eslint:fix": "node .devenv/deps/eslint/fix.mjs",
     "layout:check": "node .devenv/deps/layout/check.mjs",
+    "env:init": "node .devenv/tools/env/init.mjs",
+    "env:check": "node .devenv/tools/env/check.mjs",
     "migrate:backup": "node .devenv/deps/tsx/migrate.mjs backup",
     "migrate:dry-run": "node .devenv/deps/tsx/migrate.mjs dry-run",
     "migrate:execute": "node .devenv/deps/tsx/migrate.mjs execute",

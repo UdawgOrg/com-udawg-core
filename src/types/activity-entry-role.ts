@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🎟️ Platform activity entry role
  * ---------------------------------------------------------------
- * Participation role stored on `platform.activityEntries.role`
+ * Participation role stored on `com-udawg-api-db.activityEntries.role`
  * (ARCHITECTURE.md §3.2).
  *
  * HOW TO RUN:
@@ -12,5 +12,5 @@
  * SPDX-License-Identifier: Apache-2.0
  * ============================================================== */
 
-/** Participant or ledger leg role inside `platform.activityEntries`. */
+/** Participant or ledger leg role inside `com-udawg-api-db.activityEntries`. */
 export type ActivityEntryRole = "join" | "sponsor" | "leg";

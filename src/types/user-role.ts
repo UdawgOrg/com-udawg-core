@@ -1,7 +1,7 @@
 /** ==============================================================
  * 👤 Auth user role
  * ---------------------------------------------------------------
- * Authorization roles stored on `auth.users.role`
+ * Authorization roles stored on `com-udawg-auth-db.users.role`
  * (ARCHITECTURE.md §3.1).
  *
  * HOW TO RUN:

@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🎯 Shared platform activity DTO
  * ---------------------------------------------------------------
- * Serializable representation of `platform.activities`
+ * Serializable representation of `com-udawg-api-db.activities`
  * (ARCHITECTURE.md §3.2). Monetary values stay decimal strings.
  *
  * HOW TO RUN:
@@ -23,7 +23,7 @@ export interface ActivityDto {
   readonly kind: ActivityKind;
   /** Originating surface (`web`, `telegram`, or `discord`). */
   readonly channel: ActivityChannel;
-  /** Creator account id string (`auth.users._id`). */
+  /** Creator account id string (`com-udawg-auth-db.users._id`). */
   readonly creatorUserId: string;
   /** Workflow status (e.g. `open`, `closed`, `settled`). */
   readonly status: string;

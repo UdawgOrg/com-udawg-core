@@ -58,6 +58,8 @@ export type { LegacyUserDto } from "./types/legacy-user-dto.js";
 export type { PointCurrency } from "./types/point-currency.js";
 export type { PointLedgerDto } from "./types/point-ledger-dto.js";
 export type { ReserveSnapshotDto } from "./types/reserve-snapshot-dto.js";
+export type { TronNetwork } from "./types/tron-network.js";
+export type { TronNetworkName } from "./types/tron-network-name.js";
 export type { UserDto } from "./types/user-dto.js";
 export type { UserInfoDto } from "./types/user-info-dto.js";
 export type { UserRole } from "./types/user-role.js";
@@ -87,6 +89,14 @@ export {
   UDAWG_DECIMALS,
   udawgBase,
 } from "./money/units.js";
+export { DATABASES, MONGO_USERS } from "./db/databases.js";
+export {
+  isTronNetworkName,
+  parseTronNetwork,
+  resolveTronNetwork,
+  TRON_NETWORK_NAMES,
+  TRON_NETWORKS,
+} from "./tron/networks.js";
 export { UDAWG_V1 } from "./udawg/constants.js";
 export { udawgV1FeeTier } from "./udawg/fee-tier.js";
 export { priceSunPerTrillion, quoteBuy, quoteSell, udawgValueInSun } from "./udawg/quote.js";

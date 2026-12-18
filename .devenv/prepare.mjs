@@ -25,7 +25,8 @@
  * Runs the npm prepare sequence for this repository.
  *
  * Order: husky → git setup → node setup → gh setup → npm setup →
- * git-flow setup. Each step logs with boxed banners from tool-lib.
+ * git-flow setup → typedoc patch → env:init (creates missing
+ * `.envs/` files, never fatal). Each step logs with boxed banners from tool-lib.
  *
  * @module prepare
  *
@@ -88,6 +89,9 @@ export function runPrepare() {
     logError(error instanceof Error ? error.message : String(error));
     return 1;
   }
+
+  logGo("env:init");
+  runNpmScript("env:init", ["--quiet"]);
 
   boxDone("prepare");
   return 0;

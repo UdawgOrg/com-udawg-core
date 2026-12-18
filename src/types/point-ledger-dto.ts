@@ -1,7 +1,7 @@
 /** ==============================================================
  * ⭐ Shared point ledger DTO
  * ---------------------------------------------------------------
- * Serializable representation of `platform.pointLedger`
+ * Serializable representation of `com-udawg-api-db.pointLedger`
  * (ARCHITECTURE.md §3.2). Amounts stay decimal strings.
  *
  * HOW TO RUN:
@@ -18,7 +18,7 @@ import type { PointCurrency } from "./point-currency.js";
 export interface PointLedgerDto {
   /** Stringified MongoDB ObjectId (`_id`). */
   readonly id: string;
-  /** Account ObjectId string (`auth.users._id`). */
+  /** Account ObjectId string (`com-udawg-auth-db.users._id`). */
   readonly userId: string;
   /** Point ledger unit (`rp` or `xp`). */
   readonly currency: PointCurrency;
