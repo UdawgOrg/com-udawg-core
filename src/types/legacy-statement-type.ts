@@ -1,7 +1,7 @@
 /** ==============================================================
  * 📜 Legacy statement entry type
  * ---------------------------------------------------------------
- * Immutable statement kinds archived in `legacy.statement`
+ * Immutable statement kinds archived in `com-udawg-legacy-bot-db.statement`
  * (ARCHITECTURE.md §3.4).
  *
  * HOW TO RUN:

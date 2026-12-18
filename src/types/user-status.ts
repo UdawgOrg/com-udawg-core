@@ -1,7 +1,7 @@
 /** ==============================================================
  * 👤 Auth user status
  * ---------------------------------------------------------------
- * Moderation status stored on `auth.users.status`
+ * Moderation status stored on `com-udawg-auth-db.users.status`
  * (ARCHITECTURE.md §3.1).
  *
  * HOW TO RUN:

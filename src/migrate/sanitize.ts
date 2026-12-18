@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🧹 Sanitize the legacy bot JSON
  * ---------------------------------------------------------------
- * Turns the seven bot files into the `legacy` collections and the
+ * Turns the seven bot files into the `com-udawg-legacy-bot-db` collections and the
  * auth wallet links, with a report of what was skipped or flagged.
  * Pure: it reads strings and opens nothing, so the dry-run never
  * touches MongoDB (ARCHITECTURE.md §4.1).

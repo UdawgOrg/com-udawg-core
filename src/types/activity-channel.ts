@@ -1,7 +1,7 @@
 /** ==============================================================
  * 📡 Platform activity channel
  * ---------------------------------------------------------------
- * Originating surface stored on `platform.activities.channel`
+ * Originating surface stored on `com-udawg-api-db.activities.channel`
  * (ARCHITECTURE.md §3.2).
  *
  * HOW TO RUN:

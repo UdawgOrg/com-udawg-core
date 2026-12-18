@@ -13,7 +13,8 @@ The shared library of the UpDawg platform. It holds the TRON address checks, the
   - [📋 Requirements](#-requirements)
   - [🧭 Where It Fits](#-where-it-fits)
   - [💰 Money Rules](#-money-rules)
-  - [🗺️ Layout](#️-layout)
+  - [⛓️ Networks and Databases](#️-networks-and-databases)
+- [🗺️ Layout](#️-layout)
   - [⌨️ Key Scripts](#️-key-scripts)
   - [🔐 Env Files](#-env-files)
   - [📦 Publishing](#-publishing)
@@ -56,6 +57,11 @@ flowchart LR
 - Every exported amount is a `bigint`. A JavaScript `number` never carries an amount, because UDAWG v1 balances reach about 2.4 × 10²⁶ base units.
 - "sun" is the TRX base unit. UDAWG base units are a separate unit. `toSun` / `fromSun` and `toUdawgBase` / `fromUdawgBase` stay separate functions.
 - In JSON and MongoDB an amount is a decimal string or `Decimal128`.
+
+## ⛓️ Networks and Databases
+
+- `resolveTronNetwork(process.env)` reads `TRON_NETWORK` (`mainnet`, `shasta` or `local`; ARCHITECTURE D25) and returns the full node, chain id, UDAWG v1 address and explorer. A blank or unknown value throws; it never falls back to mainnet. `TRON_FULL_NODE_URL` overrides the node, and `UDAWG_V1_ADDRESS` sets the address of the copy deployed on the local node.
+- `DATABASES` and `MONGO_USERS` hold the D24 names (`com-udawg-auth-db`, `com-udawg-api-db`, `com-udawg-analytics-db`, `com-udawg-legacy-bot-db`; users `com-udawg-<service>`), so every service imports them instead of writing the strings.
 
 ## 🗺️ Layout
 
@@ -101,7 +107,7 @@ I run `npm run setup` once; its `prepare` step runs `npm run env:init`, which cr
 
 - The published library never reads `.envs/` and never loads env files on import.
 - Only the `npm run migrate:*` wrapper loads `.envs/` (Node's built-in `process.loadEnvFile`, no dotenv). A value set in the shell always wins.
-- `MONGO_URL` is the only runtime variable. `migrate:backup` and `migrate:dry-run` never need it; `migrate:execute` and `migrate:verify` use the `udawg-migrate` user from `.envs/.env.development.local`.
+- `MONGO_URL` is the only runtime variable. `migrate:backup` and `migrate:dry-run` never need it; `migrate:execute` and `migrate:verify` use the `com-udawg-migrate` user from `.envs/.env.development.local`.
 
 ## 📦 Publishing
 

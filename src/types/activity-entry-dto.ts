@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🎟️ Shared platform activity entry DTO
  * ---------------------------------------------------------------
- * Serializable representation of `platform.activityEntries`
+ * Serializable representation of `com-udawg-api-db.activityEntries`
  * (ARCHITECTURE.md §3.2). Amounts stay decimal strings.
  *
  * HOW TO RUN:

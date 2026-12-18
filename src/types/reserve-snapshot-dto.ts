@@ -1,7 +1,7 @@
 /** ==============================================================
  * 📈 Shared reserve snapshot DTO
  * ---------------------------------------------------------------
- * Serializable representation of `platform.reserveSnapshots`
+ * Serializable representation of `com-udawg-api-db.reserveSnapshots`
  * (ARCHITECTURE.md §3.2). Base-unit quantities stay decimal strings.
  *
  * HOW TO RUN:

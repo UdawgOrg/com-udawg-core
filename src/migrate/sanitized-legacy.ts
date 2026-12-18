@@ -2,7 +2,7 @@
  * 🧺 SanitizedLegacy
  * ---------------------------------------------------------------
  * What the dry-run produces and the execute step loads: the seven
- * `legacy` collections, the auth rows for linked wallets, and the
+ * `com-udawg-legacy-bot-db` collections, the auth rows for linked wallets, and the
  * report of everything that was rejected or flagged.
  *
  * HOW TO RUN:
@@ -19,7 +19,7 @@ import type { MigrationIssue } from "./migration-issue.js";
  * The cleaned legacy data. Every amount is a decimal string; no JavaScript number holds money.
  */
 export interface SanitizedLegacy {
-  /** Documents per `legacy` collection, keyed by collection name. Each has a string `_id`. */
+  /** Documents per `com-udawg-legacy-bot-db` collection, keyed by collection name. Each has a string `_id`. */
   readonly collections: {
     readonly users: Record<string, unknown>[];
     readonly statement: Record<string, unknown>[];

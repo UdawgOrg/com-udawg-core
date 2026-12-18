@@ -1,7 +1,7 @@
 /** ==============================================================
  * 👤 Shared auth user DTO
  * ---------------------------------------------------------------
- * Serializable representation of `auth.users` shared across auth,
+ * Serializable representation of `com-udawg-auth-db.users` shared across auth,
  * API, and frontend surfaces (ARCHITECTURE.md §3.1).
  *
  * HOW TO RUN:
@@ -16,7 +16,7 @@ import type { TronAddress } from "./tron-address.js";
 import type { UserRole } from "./user-role.js";
 import type { UserStatus } from "./user-status.js";
 
-/** Transport DTO representing an UpDawg account in `auth.users`. */
+/** Transport DTO representing an UpDawg account in `com-udawg-auth-db.users`. */
 export interface UserDto {
   /** Stringified MongoDB ObjectId (`_id`). */
   readonly id: string;

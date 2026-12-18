@@ -131,21 +131,21 @@ describe("executeLoad", () => {
     expect(result).toEqual({
       mode: "compensating",
       written: {
-        "legacy.users": 2,
-        "legacy.statement": 1,
-        "legacy.lotteries": 1,
-        "auth.users": 1,
-        "auth.identityLinks": 2,
+        "com-udawg-legacy-bot-db.users": 2,
+        "com-udawg-legacy-bot-db.statement": 1,
+        "com-udawg-legacy-bot-db.lotteries": 1,
+        "com-udawg-auth-db.users": 1,
+        "com-udawg-auth-db.identityLinks": 2,
       },
     });
-    expect(target.rows("auth", "users")[0]).toMatchObject({
+    expect(target.rows("com-udawg-auth-db", "users")[0]).toMatchObject({
       primaryAddress: "TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k",
       telegramUserId: "101",
       role: "user",
       status: "active",
       joinedAt: NOW,
     });
-    expect(target.rows("auth", "identityLinks").map((link) => link.provider)).toEqual([
+    expect(target.rows("com-udawg-auth-db", "identityLinks").map((link) => link.provider)).toEqual([
       "tron",
       "telegram",
     ]);
@@ -160,9 +160,9 @@ describe("executeLoad", () => {
   });
 
   it("rolls every write back when one fails", async () => {
-    const target = new MemoryTarget(false, "auth.users");
+    const target = new MemoryTarget(false, "com-udawg-auth-db.users");
     await expect(executeLoad(target, SANITIZED, NOW)).rejects.toThrow(
-      "load failed at auth.users and was rolled back: E11000 duplicate key",
+      "load failed at com-udawg-auth-db.users and was rolled back: E11000 duplicate key",
     );
     for (const rows of target.data.values()) {
       expect(rows).toEqual([]);
@@ -171,26 +171,26 @@ describe("executeLoad", () => {
 
   it("refuses to load over existing legacy data", async () => {
     const target = new MemoryTarget(false);
-    await target.insert("legacy", "users", [{ _id: "999" }]);
+    await target.insert("com-udawg-legacy-bot-db", "users", [{ _id: "999" }]);
     await expect(executeLoad(target, SANITIZED, NOW)).rejects.toThrow(
-      "refusing to load: legacy.users already has 1 documents",
+      "refusing to load: com-udawg-legacy-bot-db.users already has 1 documents",
     );
-    expect(target.rows("legacy", "users")).toEqual([{ _id: "999" }]);
+    expect(target.rows("com-udawg-legacy-bot-db", "users")).toEqual([{ _id: "999" }]);
   });
 
   it("refuses to load when auth already holds a linked user", async () => {
     const target = new MemoryTarget(false);
-    await target.insert("auth", "users", [{ _id: "x", telegramUserId: "101" }]);
+    await target.insert("com-udawg-auth-db", "users", [{ _id: "x", telegramUserId: "101" }]);
     await expect(executeLoad(target, SANITIZED, NOW)).rejects.toThrow(/auth already holds 1 users/);
   });
 
   it("reports a count gap in verify", async () => {
     const target = new MemoryTarget(false);
     await executeLoad(target, SANITIZED, NOW);
-    await target.remove("legacy", "statement", ["t1"]);
+    await target.remove("com-udawg-legacy-bot-db", "statement", ["t1"]);
     const report = await verifyLoad(target, SANITIZED);
-    expect(report.find((row) => row.collection === "legacy.statement")).toEqual({
-      collection: "legacy.statement",
+    expect(report.find((row) => row.collection === "com-udawg-legacy-bot-db.statement")).toEqual({
+      collection: "com-udawg-legacy-bot-db.statement",
       expected: 1,
       actual: 0,
     });

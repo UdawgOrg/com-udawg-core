@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🎯 Platform activity kind
  * ---------------------------------------------------------------
- * Discriminator stored on `platform.activities.kind`
+ * Discriminator stored on `com-udawg-api-db.activities.kind`
  * (ARCHITECTURE.md §3.2).
  *
  * HOW TO RUN:
@@ -12,5 +12,5 @@
  * SPDX-License-Identifier: Apache-2.0
  * ============================================================== */
 
-/** Product action category tracked in `platform.activities`. */
+/** Product action category tracked in `com-udawg-api-db.activities`. */
 export type ActivityKind = "event" | "lottery" | "transfer";
