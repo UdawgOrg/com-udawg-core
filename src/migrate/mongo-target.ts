@@ -66,7 +66,7 @@ function wrap(client: MongoClient, newId: () => unknown, session?: ClientSession
 /**
  * Connects to MongoDB and returns a LoadTarget.
  *
- * @param url - A `mongodb://` URL with `authSource=admin`, such as the `udawg-migrate` user.
+ * @param url - A `mongodb://` URL with `authSource=admin`, such as the `com-udawg-migrate` user.
  * @returns The target and a function that closes the connection.
  * @throws When the URL is empty or the server cannot be reached.
  */

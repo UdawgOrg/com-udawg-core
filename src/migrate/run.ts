@@ -119,8 +119,8 @@ export async function dryRun(
   const counts: Record<string, number> = Object.fromEntries(
     Object.entries(sanitized.collections).map(([name, docs]) => [`legacy.${name}`, docs.length]),
   );
-  counts["auth.users"] = sanitized.authLinks.length;
-  counts["auth.identityLinks"] = sanitized.authLinks.length * 2;
+  counts["com-udawg-auth-db.users"] = sanitized.authLinks.length;
+  counts["com-udawg-auth-db.identityLinks"] = sanitized.authLinks.length * 2;
   const rejects = sanitized.issues.filter((item) => item.level === "reject").length;
   const warnings = sanitized.issues.length - rejects;
   for (const [name, count] of Object.entries(counts)) {
@@ -134,7 +134,7 @@ export async function dryRun(
 }
 
 /**
- * Loads `legacy` plus `auth.users` and `auth.identityLinks`, all or nothing.
+ * Loads `com-udawg-legacy-bot-db` plus `com-udawg-auth-db.users` and `com-udawg-auth-db.identityLinks`, all or nothing.
  *
  * @param options - Source, UTC offset, MongoDB URL and logger.
  * @returns How the load was made atomic and what it wrote.
@@ -154,7 +154,7 @@ export async function execute(
         ? "committed in one transaction"
         : "standalone server: written with rollback on failure (no transaction)",
     );
-    options.log("next: npm run migrate:verify, then disable the udawg-migrate user");
+    options.log("next: npm run migrate:verify, then disable the com-udawg-migrate user");
     return result;
   } finally {
     await close();

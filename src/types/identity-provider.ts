@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🔗 Identity link provider
  * ---------------------------------------------------------------
- * Authentication providers linked in `auth.identityLinks`
+ * Authentication providers linked in `com-udawg-auth-db.identityLinks`
  * (ARCHITECTURE.md §3.1).
  *
  * HOW TO RUN:

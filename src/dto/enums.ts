@@ -22,13 +22,13 @@ import type { PointCurrency } from "../types/point-currency.js";
 import type { UserRole } from "../types/user-role.js";
 import type { UserStatus } from "../types/user-status.js";
 
-/** Valid `auth.users.role` values. */
+/** Valid `com-udawg-auth-db.users.role` values. */
 export const USER_ROLES = ["user", "moderator", "superadmin"] as const;
 
-/** Valid `auth.users.status` values. */
+/** Valid `com-udawg-auth-db.users.status` values. */
 export const USER_STATUSES = ["active", "banned"] as const;
 
-/** Valid `auth.identityLinks.provider` values. */
+/** Valid `com-udawg-auth-db.identityLinks.provider` values. */
 export const IDENTITY_PROVIDERS = [
   "tron",
   "telegram",
@@ -40,19 +40,19 @@ export const IDENTITY_PROVIDERS = [
   "passkey",
 ] as const;
 
-/** Valid `platform.activities.kind` values. */
+/** Valid `com-udawg-api-db.activities.kind` values. */
 export const ACTIVITY_KINDS = ["event", "lottery", "transfer"] as const;
 
-/** Valid `platform.activities.channel` values. */
+/** Valid `com-udawg-api-db.activities.channel` values. */
 export const ACTIVITY_CHANNELS = ["web", "telegram", "discord"] as const;
 
-/** Valid `platform.activityEntries.role` values. */
+/** Valid `com-udawg-api-db.activityEntries.role` values. */
 export const ACTIVITY_ENTRY_ROLES = ["join", "sponsor", "leg"] as const;
 
-/** Valid `platform.pointLedger.currency` values. */
+/** Valid `com-udawg-api-db.pointLedger.currency` values. */
 export const POINT_CURRENCIES = ["rp", "xp"] as const;
 
-/** Valid `legacy.statement.type` values. */
+/** Valid `com-udawg-legacy-bot-db.statement.type` values. */
 export const LEGACY_STATEMENT_TYPES = [
   "DEPOSIT",
   "WITHDRAWAL",

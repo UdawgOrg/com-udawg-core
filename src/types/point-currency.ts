@@ -1,7 +1,7 @@
 /** ==============================================================
  * ⭐ Platform point currency
  * ---------------------------------------------------------------
- * Point currency key stored on `platform.pointLedger.currency`
+ * Point currency key stored on `com-udawg-api-db.pointLedger.currency`
  * (ARCHITECTURE.md §3.2).
  *
  * HOW TO RUN:
@@ -12,5 +12,5 @@
  * SPDX-License-Identifier: Apache-2.0
  * ============================================================== */
 
-/** Live platform reputation or experience unit in `platform.pointLedger`. */
+/** Live platform reputation or experience unit in `com-udawg-api-db.pointLedger`. */
 export type PointCurrency = "rp" | "xp";

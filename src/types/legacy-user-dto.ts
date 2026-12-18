@@ -1,7 +1,7 @@
 /** ==============================================================
  * 📜 Shared legacy bot user DTO
  * ---------------------------------------------------------------
- * Serializable representation of `legacy.users` read-only archive
+ * Serializable representation of `com-udawg-legacy-bot-db.users` read-only archive
  * rows (ARCHITECTURE.md §3.4). All balances stay decimal strings.
  *
  * HOW TO RUN:

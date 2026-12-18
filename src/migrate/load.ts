@@ -1,8 +1,8 @@
 /** ==============================================================
  * 🚚 Load and verify
  * ---------------------------------------------------------------
- * Writes the sanitized legacy data into `legacy` plus `auth.users`
- * and `auth.identityLinks`, all or nothing, and counts it back.
+ * Writes the sanitized legacy data into `com-udawg-legacy-bot-db` plus `com-udawg-auth-db.users`
+ * and `com-udawg-auth-db.identityLinks`, all or nothing, and counts it back.
  * It refuses to load over existing data and writes no activities,
  * entries, or point-ledger rows.
  *
@@ -15,6 +15,7 @@
  * SPDX-License-Identifier: Apache-2.0
  * ============================================================== */
 
+import { DATABASES } from "../db/databases.js";
 import type { LoadTarget } from "./load-target.js";
 import type { SanitizedLegacy } from "./sanitized-legacy.js";
 
@@ -31,7 +32,7 @@ interface Write {
  * @param sanitized - The dry-run result.
  * @param now - The load time, for `createdAt`, `updatedAt` and `linkedAt`.
  * @param newId - Creates the auth user id.
- * @returns The `auth.users` and `auth.identityLinks` documents.
+ * @returns The `com-udawg-auth-db.users` and `com-udawg-auth-db.identityLinks` documents.
  */
 export function buildAuthRows(
   sanitized: SanitizedLegacy,
@@ -76,19 +77,21 @@ export function buildAuthRows(
 async function assertEmpty(target: LoadTarget, sanitized: SanitizedLegacy): Promise<void> {
   const problems: string[] = [];
   for (const name of Object.keys(sanitized.collections)) {
-    const existing = await target.count("legacy", name);
+    const existing = await target.count(DATABASES.legacyBot, name);
     if (existing > 0) {
-      problems.push(`legacy.${name} already has ${String(existing)} documents`);
+      problems.push(`${DATABASES.legacyBot}.${name} already has ${String(existing)} documents`);
     }
   }
   const telegramIds = sanitized.authLinks.map((link) => link.telegramUserId);
   const addresses = sanitized.authLinks.map((link) => link.tronAddress);
-  const users = await target.count("auth", "users", { telegramUserId: { $in: telegramIds } });
-  const tron = await target.count("auth", "identityLinks", {
+  const users = await target.count(DATABASES.auth, "users", {
+    telegramUserId: { $in: telegramIds },
+  });
+  const tron = await target.count(DATABASES.auth, "identityLinks", {
     provider: "tron",
     providerId: { $in: addresses },
   });
-  const telegram = await target.count("auth", "identityLinks", {
+  const telegram = await target.count(DATABASES.auth, "identityLinks", {
     provider: "telegram",
     providerId: { $in: telegramIds },
   });
@@ -106,7 +109,7 @@ async function assertEmpty(target: LoadTarget, sanitized: SanitizedLegacy): Prom
  * Loads the sanitized data. With a replica set it is one transaction. On a standalone server it
  * deletes every document it wrote when a write fails, so a failed run leaves nothing behind.
  *
- * @param target - The database, logged in as `udawg-migrate`.
+ * @param target - The database, logged in as `com-udawg-migrate`.
  * @param sanitized - The dry-run result.
  * @param now - The load time.
  * @returns How the writes were made atomic, and the documents written per collection.
@@ -121,12 +124,12 @@ export async function executeLoad(
   const auth = buildAuthRows(sanitized, now, () => target.newId());
   const writes: Write[] = [
     ...Object.entries(sanitized.collections).map(([collection, docs]) => ({
-      db: "legacy",
+      db: DATABASES.legacyBot,
       collection,
       docs,
     })),
-    { db: "auth", collection: "users", docs: auth.users },
-    { db: "auth", collection: "identityLinks", docs: auth.identityLinks },
+    { db: DATABASES.auth, collection: "users", docs: auth.users },
+    { db: DATABASES.auth, collection: "identityLinks", docs: auth.identityLinks },
   ].filter((write) => write.docs.length > 0);
   const written = Object.fromEntries(
     writes.map((write) => [`${write.db}.${write.collection}`, write.docs.length]),
@@ -180,31 +183,31 @@ export async function verifyLoad(
   const rows: { collection: string; expected: number; actual: number }[] = [];
   for (const [name, docs] of Object.entries(sanitized.collections)) {
     rows.push({
-      collection: `legacy.${name}`,
+      collection: `${DATABASES.legacyBot}.${name}`,
       expected: docs.length,
-      actual: await target.count("legacy", name),
+      actual: await target.count(DATABASES.legacyBot, name),
     });
   }
   const telegramIds = sanitized.authLinks.map((link) => link.telegramUserId);
   const addresses = sanitized.authLinks.map((link) => link.tronAddress);
   rows.push(
     {
-      collection: "auth.users",
+      collection: "com-udawg-auth-db.users",
       expected: sanitized.authLinks.length,
-      actual: await target.count("auth", "users", { telegramUserId: { $in: telegramIds } }),
+      actual: await target.count(DATABASES.auth, "users", { telegramUserId: { $in: telegramIds } }),
     },
     {
-      collection: "auth.identityLinks (tron)",
+      collection: "com-udawg-auth-db.identityLinks (tron)",
       expected: sanitized.authLinks.length,
-      actual: await target.count("auth", "identityLinks", {
+      actual: await target.count(DATABASES.auth, "identityLinks", {
         provider: "tron",
         providerId: { $in: addresses },
       }),
     },
     {
-      collection: "auth.identityLinks (telegram)",
+      collection: "com-udawg-auth-db.identityLinks (telegram)",
       expected: sanitized.authLinks.length,
-      actual: await target.count("auth", "identityLinks", {
+      actual: await target.count(DATABASES.auth, "identityLinks", {
         provider: "telegram",
         providerId: { $in: telegramIds },
       }),

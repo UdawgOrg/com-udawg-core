@@ -1,7 +1,7 @@
 /** ==============================================================
  * 🛡️ Shared admin audit log DTO
  * ---------------------------------------------------------------
- * Serializable representation of `platform.adminAuditLogs`
+ * Serializable representation of `com-udawg-api-db.adminAuditLogs`
  * (ARCHITECTURE.md §3.2).
  *
  * HOW TO RUN:

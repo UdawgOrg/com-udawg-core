@@ -18,7 +18,7 @@ import type { UserRole } from "./user-role.js";
 
 /** OIDC `/userinfo` payload exposed by `com-udawg-auth`. */
 export interface UserInfoDto {
-  /** Subject identifier (`auth.users._id` string). */
+  /** Subject identifier (`com-udawg-auth-db.users._id` string). */
   readonly sub: string;
   /** User's primary checked TRON mainnet address, when linked. */
   readonly primaryAddress: TronAddress | null;
