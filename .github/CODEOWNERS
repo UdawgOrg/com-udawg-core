@@ -1,3 +1,7 @@
-# Default owners for this template repository.
-# Clones should replace these with their own org/team handles.
-* @astitvsingh
+# Code owners of com-udawg-core. The last matching line wins.
+*                @UdawgOrg/core
+src/money/       @UdawgOrg/core @UdawgOrg/contracts-reviewers
+src/udawg/       @UdawgOrg/core @UdawgOrg/contracts-reviewers
+src/udawg-v2/    @UdawgOrg/core @UdawgOrg/contracts-reviewers
+.github/         @UdawgOrg/devops @UdawgOrg/security
+.devenv/         @UdawgOrg/devops @UdawgOrg/security
