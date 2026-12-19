@@ -1,0 +1,22 @@
+%%{init: {"theme": "base"}}%%
+classDiagram
+  class UserDto {
+    id
+    primaryAddress
+    role : UserRole
+    status : UserStatus
+  }
+  class IdentityLinkDto {
+    provider : IdentityProvider
+    providerId
+  }
+  class PointLedgerDto {
+    currency : rp or xp
+    amount : decimal string
+  }
+  class ReserveSnapshotDto {
+    trxReserveSun : decimal string
+    priceSunPerTrillion : decimal string
+  }
+  UserDto "1" --> "*" IdentityLinkDto
+  UserDto "1" --> "*" PointLedgerDto

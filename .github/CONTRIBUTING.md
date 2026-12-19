@@ -19,6 +19,7 @@
   - [✅ Required check](#-required-check)
   - [🧭 Where it fits](#-where-it-fits)
   - [🔐 Env files](#-env-files)
+  - [🖼️ README diagrams](#️-readme-diagrams)
   - [📦 Publishing](#-publishing)
   - [📘 How-to FAQ](#-how-to-faq)
 
@@ -320,6 +321,16 @@ flowchart LR
 - The published library never reads `.envs/` and never loads env files on import.
 - Only the `npm run migrate:*` wrapper loads `.envs/`, with Node's built-in `process.loadEnvFile` (no dotenv). A value set in the shell always wins.
 - `MONGO_URL` is the only runtime variable. `migrate:backup` and `migrate:dry-run` never need it. `migrate:execute` and `migrate:verify` use the `com-udawg-migrate` user from `.envs/.env.development.local`.
+
+## 🖼️ README diagrams
+
+npmjs.com does not draw Mermaid, so the README shows images. Each diagram has its source in `.github/readme/<name>.mmd` and its image next to it.
+
+1. Edit the `.mmd` file.
+2. Run `npm run readme:diagrams:render`. It draws the changed diagrams with a headless Edge, Chrome or Brave (`BROWSER_BIN` names another browser).
+3. Commit the source, the image and `manifest.json` together. `npm run check` fails when an image is older than its source.
+
+The README loads the images from `main`, so a new image shows up on GitHub and npm after the release merge.
 
 ## 📦 Publishing
 

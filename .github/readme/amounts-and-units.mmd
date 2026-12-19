@@ -1,0 +1,8 @@
+%%{init: {"theme": "base"}}%%
+flowchart LR
+  t1["✍️ '12.5' TRX"] -- "toSun" --> s1["🔢 12500000n sun"] -- "fromSun" --> t2["🖨️ '12.5'"]
+  u1["✍️ '1000' UDAWG"] -- "toUdawgBase" --> b1["🔢 1000000000n base"] -- "fromUdawgBase" --> u2["🖨️ '1000'"]
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  class t1,u1,t2,u2 amber
+  class s1,b1 green
