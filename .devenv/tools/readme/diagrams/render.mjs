@@ -24,7 +24,7 @@ import { Buffer } from "node:buffer";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { boxBanner, boxDone, logError, logOk, repoRoot } from "../../../lib/tool-lib.mjs";
+import { boxBanner, boxDone, logError, logOk, logSkip, repoRoot } from "../../../lib/tool-lib.mjs";
 import { DIAGRAM_DIR, diagramStatus, MANIFEST } from "./lib.mjs";
 
 const PADDING = 16;
@@ -140,8 +140,9 @@ async function main() {
       { stdio: "ignore" },
     );
     const closed = new Promise((resolve) => browser.once("exit", resolve));
+    let send;
     try {
-      const send = await openPage(await devtoolsPort(profile));
+      send = await openPage(await devtoolsPort(profile));
       await evaluate(
         send,
         readFileSync(path.join(repoRoot, "node_modules/mermaid/dist/mermaid.min.js"), "utf8") +
@@ -158,11 +159,16 @@ async function main() {
           `${row.name}.png (${String(width)} px wide, ${String(Math.round(png.length / 1024))} KB)`,
         );
       }
-      await send("Browser.close").catch(() => undefined);
     } finally {
+      // Close over DevTools: on Windows a kill stops only the launcher process.
+      if (send) await Promise.race([send("Browser.close").catch(() => undefined), delay(5000)]);
       await Promise.race([closed, delay(5000)]);
       browser.kill();
-      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      try {
+        rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      } catch {
+        logSkip(`left the temporary profile ${profile}`);
+      }
     }
   }
   const manifest = Object.fromEntries(rows.map(({ name }) => [name, old[name]]));
@@ -175,5 +181,5 @@ try {
   await main();
 } catch (error) {
   logError(error.message);
-  process.exitCode = 1;
+  process.exit(1);
 }
