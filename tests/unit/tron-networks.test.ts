@@ -72,5 +72,6 @@ describe("database names (D24)", () => {
       "com-udawg-legacy-bot-db",
     ]);
     for (const user of Object.values(MONGO_USERS)) expect(user).toMatch(/^com-udawg-[a-z]+$/);
+    expect(MONGO_USERS.metrics).toBe("com-udawg-metrics");
   });
 });
