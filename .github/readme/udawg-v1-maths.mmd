@@ -1,0 +1,15 @@
+%%{init: {"theme": "base"}}%%
+flowchart LR
+  chain["⛓️ reserve() · totalSupply()"] --> state["🧾 UdawgV1State"]
+  state --> buy["🟢 quoteBuy(state, trxInSun)"]
+  state --> sell["🔴 quoteSell(state, udawgInBase)"]
+  state --> price["🏷️ priceSunPerTrillion"]
+  reserve["🏦 reserve in sun"] --> tier["📊 udawgV1FeeTier"]
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  class chain,state,reserve sky
+  class buy,price green
+  class sell red
+  class tier amber
