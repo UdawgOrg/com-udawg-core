@@ -34,5 +34,6 @@ export const MONGO_USERS = Object.freeze({
   analytics: "com-udawg-analytics",
   migrate: "com-udawg-migrate",
   backup: "com-udawg-backup",
+  metrics: "com-udawg-metrics",
   root: "com-udawg-root",
 } as const);
