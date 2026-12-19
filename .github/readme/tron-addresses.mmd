@@ -1,0 +1,11 @@
+%%{init: {"theme": "base"}}%%
+flowchart LR
+  input["⌨️ user input"] --> check{"isTronAddress?"}
+  check -- "yes" --> norm["🏷️ normalizeTronAddress"] --> hex["🔣 tronAddressToHex → 41…"]
+  check -- "no" --> reject["⛔ reject"]
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
+  class input,check sky
+  class norm,hex green
+  class reject red

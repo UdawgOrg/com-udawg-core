@@ -1,0 +1,13 @@
+%%{init: {"theme": "base"}}%%
+sequenceDiagram
+  autonumber
+  participant App as 🖥️ Your app
+  participant TL as 👛 TronLink
+  participant Srv as 🛡️ Your server
+  App->>Srv: ask for a one-time message
+  Srv-->>App: "Sign in to example.com: 9f2c…"
+  App->>TL: signMessageV2(message)
+  TL-->>App: signature
+  App->>Srv: address + signature
+  Srv->>Srv: verifyMessageV2(message, signature, address)
+  Srv-->>App: ✅ signed in, or ⛔ refused

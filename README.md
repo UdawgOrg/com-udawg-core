@@ -15,8 +15,6 @@ This is the shared TypeScript toolkit of the [UpDawg](https://udawg.com) Proof-o
 
 It makes no network calls, holds no keys, and reads no environment on import. So it runs the same way in a browser, on a server or in a bot.
 
-> 🤝 Want to help build it? See [CONTRIBUTING](https://github.com/UdawgOrg/com-udawg-core/blob/main/.github/CONTRIBUTING.md).
-
 ## 🗂️ Table Of Contents
 
 - [🐶 @udawgorg/core](#-udawgorgcore)
@@ -35,17 +33,7 @@ It makes no network calls, holds no keys, and reads no environment on import. So
 
 ## 📦 Install
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  npm["📦 npm install @udawgorg/core"] --> esm["🧩 import from '@udawgorg/core'"] --> run["🚀 browser · Node 26 · bot"]
-  classDef violet fill:#6d28d9,stroke:#4c1d95,color:#ffffff
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  class npm violet
-  class esm sky
-  class run green
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/install.png" width="699" alt="Run npm install @udawgorg/core, import from the package, and use it in a browser, on Node 26 or in a bot.">
 
 ```bash
 npm install @udawgorg/core
@@ -55,35 +43,7 @@ It is an ES module, and its TypeScript types are included. It needs Node.js 26 o
 
 ## 🧭 What Is Inside
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-mindmap
-  root((🐶 @udawgorg/core))
-    💰 Money
-      toSun / fromSun
-      toUdawgBase / fromUdawgBase
-    🏷️ Addresses
-      isTronAddress
-      normalizeTronAddress
-      tronAddressToHex
-    ✍️ Signatures
-      verifyMessageV2
-      recoverMessageV2Address
-    ⛓️ Networks
-      TRON_NETWORKS
-      resolveTronNetwork
-    📈 UDAWG v1
-      quoteBuy / quoteSell
-      udawgV1FeeTier
-      udawgV1PendingReward
-    🧱 UDAWG v2 preview
-      quoteV2Buy / quoteV2Sell
-      udawgV2StakeEarned
-    🧾 Types
-      UserDto · ActivityDto
-      ReserveSnapshotDto
-      DATABASES
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/what-is-inside.png" width="1196" alt="Map of the package: money, addresses, signatures, networks, UDAWG v1 maths, the UDAWG v2 preview and shared types, with their main functions.">
 
 | Area          | Use it to                                                                    |
 | :------------ | :--------------------------------------------------------------------------- |
@@ -97,16 +57,7 @@ mindmap
 
 ## 💰 Amounts and Units
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  t1["✍️ '12.5' TRX"] -- "toSun" --> s1["🔢 12500000n sun"] -- "fromSun" --> t2["🖨️ '12.5'"]
-  u1["✍️ '1000' UDAWG"] -- "toUdawgBase" --> b1["🔢 1000000000n base"] -- "fromUdawgBase" --> u2["🖨️ '1000'"]
-  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  class t1,u1,t2,u2 amber
-  class s1,b1 green
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/amounts-and-units.png" width="938" alt="toSun turns 12.5 TRX into 12500000n sun and fromSun turns it back. toUdawgBase and fromUdawgBase do the same for 1000 UDAWG and 1000000000n base units.">
 
 Every amount is a `bigint`. UDAWG balances reach about 2.4 × 10²⁶ base units, far past what a JavaScript `number` can hold, so this package never uses one. `Sun` (TRX) and `UdawgBase` (UDAWG) are separate branded types, so the compiler stops you from passing one where the other belongs. Both have 6 decimals.
 
@@ -127,19 +78,7 @@ When you store or send an amount as JSON, send it as a decimal string: either th
 
 ## 🏷️ TRON Addresses
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  input["⌨️ user input"] --> check{"isTronAddress?"}
-  check -- "yes" --> norm["🏷️ normalizeTronAddress"] --> hex["🔣 tronAddressToHex → 41…"]
-  check -- "no" --> reject["⛔ reject"]
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
-  class input,check sky
-  class norm,hex green
-  class reject red
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/tron-addresses.png" width="1013" alt="User input goes through isTronAddress. A valid address goes on to normalizeTronAddress and tronAddressToHex, and an invalid one is rejected.">
 
 ```ts
 import { isTronAddress, normalizeTronAddress, tronAddressToHex } from "@udawgorg/core";
@@ -155,21 +94,7 @@ tronAddressToHex(address); // "41…" (21 bytes, hex)
 
 ## ✍️ TronLink Signatures
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-sequenceDiagram
-  autonumber
-  participant App as 🖥️ Your app
-  participant TL as 👛 TronLink
-  participant Srv as 🛡️ Your server
-  App->>Srv: ask for a one-time message
-  Srv-->>App: "Sign in to example.com: 9f2c…"
-  App->>TL: signMessageV2(message)
-  TL-->>App: signature
-  App->>Srv: address + signature
-  Srv->>Srv: verifyMessageV2(message, signature, address)
-  Srv-->>App: ✅ signed in, or ⛔ refused
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/tronlink-signatures.png" width="837" alt="Sign-in sequence: your app gets a one-time message from your server, TronLink signs it, and your server checks the signature with verifyMessageV2.">
 
 ```ts
 import { verifyMessageV2 } from "@udawgorg/core";
@@ -182,23 +107,7 @@ It follows TronLink's `signMessageV2` format: the `"\x19TRON Signed Message:\n"`
 
 ## ⛓️ Networks
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  env["⚙️ TRON_NETWORK"] --> resolve["⛓️ resolveTronNetwork(process.env)"]
-  resolve --> main["🌐 mainnet"]
-  resolve --> shasta["🧪 shasta"]
-  resolve --> local["💻 local node"]
-  resolve -. "blank or unknown" .-> fail["⛔ throws"]
-  classDef violet fill:#6d28d9,stroke:#4c1d95,color:#ffffff
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
-  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
-  class env,resolve violet
-  class main green
-  class shasta,local amber
-  class fail red
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/networks.png" width="990" alt="resolveTronNetwork reads TRON_NETWORK and returns mainnet, shasta or the local node. A blank or unknown value throws.">
 
 | Network   | Full node                        | Chain id     | UDAWG v1                             | Explorer                      |
 | :-------- | :------------------------------- | :----------- | :----------------------------------- | :---------------------------- |
@@ -225,23 +134,7 @@ You can pass any object of strings, not only `process.env`.
 
 ## 📈 UDAWG v1 Maths
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  chain["⛓️ reserve() · totalSupply()"] --> state["🧾 UdawgV1State"]
-  state --> buy["🟢 quoteBuy(state, trxInSun)"]
-  state --> sell["🔴 quoteSell(state, udawgInBase)"]
-  state --> price["🏷️ priceSunPerTrillion"]
-  reserve["🏦 reserve in sun"] --> tier["📊 udawgV1FeeTier"]
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
-  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
-  class chain,state,reserve sky
-  class buy,price green
-  class sell red
-  class tier amber
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/udawg-v1-maths.png" width="704" alt="The on-chain reserve and total supply make a UdawgV1State, which feeds quoteBuy, quoteSell and priceSunPerTrillion. The reserve alone gives udawgV1FeeTier.">
 
 UDAWG v1 (`TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k`) is a live, immutable TRC-20 token, and the TRX it holds backs its price. These functions repeat the contract's integer maths, so a quote matches what the contract will do. Read the state from the chain yourself, for example with [`@udawgorg/contracts`](https://www.npmjs.com/package/@udawgorg/contracts).
 
@@ -263,43 +156,36 @@ The fee tier follows the reserve. Below 1 TRX, buying costs 1% and selling costs
 
 ## 🧱 UDAWG v2 Preview
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  v2["🧱 UDAWG v2 (not deployed)"] --> q["💱 quoteV2Buy · quoteV2Sell · quoteV2Transfer"]
-  v2 --> s["🔒 udawgV2StakeEarned · udawgV2RentCost"]
-  v2 --> r["🎁 udawgV2EarnedSun"]
-  classDef lilac fill:#a78bfa,stroke:#6d28d9,color:#1e1b4b
-  class v2,q,s,r lilac
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/udawg-v2-preview.png" width="498" alt="The UDAWG v2 functions: trade quotes, staking and rental maths, and rewards. UDAWG v2 is not deployed.">
+
+```ts
+import { fromUdawgBase, quoteV2Buy, toSun, toUdawgBase } from "@udawgorg/core";
+
+const state = {
+  liquidSun: toSun("1000"),
+  frozenSun: toSun("4000"),
+  unfreezingSun: toSun("0"),
+  totalSupplyBase: toUdawgBase("5000000"),
+  taxBps: 10n, // 0.1%
+};
+const { tokensOutBase } = quoteV2Buy(state, toSun("100"));
+fromUdawgBase(tokensOutBase); // "99900"
 ```
 
 The UDAWG v2 formulas ship before the contract does, so you can build and test apps against them now. UDAWG v2 has no address yet, and `UDAWG_V2` names none. Treat these functions as a preview until a release of this package says v2 is live.
 
 ## 🧾 Shared Types
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-classDiagram
-  class UserDto {
-    id
-    primaryAddress
-    role : UserRole
-    status : UserStatus
-  }
-  class IdentityLinkDto {
-    provider : IdentityProvider
-    providerId
-  }
-  class PointLedgerDto {
-    currency : rp or xp
-    amount : decimal string
-  }
-  class ReserveSnapshotDto {
-    trxReserveSun : decimal string
-    priceSunPerTrillion : decimal string
-  }
-  UserDto "1" --> "*" IdentityLinkDto
-  UserDto "1" --> "*" PointLedgerDto
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/shared-types.png" width="676" alt="A UserDto has many IdentityLinkDto and PointLedgerDto records. ReserveSnapshotDto stands alone and holds decimal strings.">
+
+```ts
+import { isUserRole, USER_ROLES, type UserDto } from "@udawgorg/core";
+
+const canModerate = (user: UserDto) => user.role !== "user" && user.status === "active";
+
+isUserRole("superadmin"); // true
+isUserRole("owner"); // false
+USER_ROLES; // ["user", "moderator", "superadmin"]
 ```
 
 The `*Dto` types are the JSON shapes that the UpDawg services send. They include `UserDto`, `UserInfoDto`, `IdentityLinkDto`, `ActivityDto`, `PointLedgerDto`, `ReserveSnapshotDto`, `AdminAuditLogDto` and `LegacyUserDto`. Amounts inside them are decimal strings.
@@ -310,18 +196,7 @@ Each union type also comes with a list and a guard, so you can check input at ru
 
 ## 🛡️ Guarantees
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  pkg["🐶 @udawgorg/core"] --> n1["🚫 no network calls"]
-  pkg --> n2["🚫 no keys, no signing"]
-  pkg --> n3["🚫 no env read on import"]
-  pkg --> n4["✅ bigint for every amount"]
-  classDef violet fill:#6d28d9,stroke:#4c1d95,color:#ffffff
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  class pkg violet
-  class n1,n2,n3,n4 green
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-core/main/.github/readme/guarantees.png" width="464" alt="The package makes no network calls, holds no keys, reads no environment on import, and uses bigint for every amount.">
 
 - It never calls a node or an API. You fetch the data, and it does the maths.
 - It never holds or asks for a private key. Signing stays in the user's wallet.
